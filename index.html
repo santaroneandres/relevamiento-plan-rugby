@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cuaderno de Definición · Plan Rugby Pretemporada</title>
+  <meta name="description" content="Configurador interactivo de pretemporada por puesto, Wellness y sRPE para Universitario Rugby · Tierra del Fuego." />
+  <meta property="og:title" content="Plan Rugby · Definición de Pretemporada del Plantel" />
+  <meta property="og:description" content="Personalización por puesto (1 al 15), control de Wellness diario, sRPE y tablero del Preparador Físico." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@500,600,700&f[]=general-sans@400,500,600,700&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+
+  <style>
+    :root {
+      /* Moxen Editorial Light Palette */
+      --mx-pergamino: #f5f5f3;
+      --mx-papel: #ffffff;
+      --mx-tiza: #ecebe7;
+      --mx-tinta: #0f1115;
+      --mx-grafito: #4b4f56;
+      --mx-tenue: #767b84;
+      --mx-linea: rgba(15, 17, 21, 0.09);
+      --mx-linea-fuerte: rgba(15, 17, 21, 0.22);
+
+      /* Identidad Club Universitario Rugby */
+      --club-rojo: #c8102e;
+      --club-rojo-suave: rgba(200, 16, 46, 0.07);
+      --club-rojo-borde: rgba(200, 16, 46, 0.32);
+
+      /* Semáforos Deportivos */
+      --sem-verde: #16794b;
+      --sem-ambar: #b45309;
+      --sem-rojo: #b91c1c;
+
+      /* Físicas Moxen */
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --sello-ancho: 236px;
+      --sello-alto: 74px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--mx-pergamino);
+      color: var(--mx-tinta);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--mx-pergamino);
+      color: var(--mx-tinta);
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 14px 56px;
+      position: relative;
+      min-height: 100dvh;
+    }
+
+    /* Textura sutil de papel editorial */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .32 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; font-family: "JetBrains Mono", monospace; }
+    .serif { font-family: "Zodiak", Georgia, "Times New Roman", serif; }
+
+    .marco {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Cabecera Editorial */
+    .cabecera {
+      padding: 18px 4px 20px;
+      border-bottom: 1.5px solid var(--mx-tinta);
+      margin-bottom: 18px;
+    }
+
+    .cab-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--mx-grafito);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cab-club {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--club-rojo);
+    }
+
+    .cab-club::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--club-rojo);
+      display: inline-block;
+    }
+
+    .cabecera h1 {
+      font-family: "Zodiak", Georgia, serif;
+      font-size: clamp(26px, 6.2vw, 38px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin-bottom: 10px;
+    }
+
+    .cabecera p {
+      color: var(--mx-grafito);
+      font-size: 15px;
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+
+    /* Índice de Capítulos (Barra superior táctil) */
+    .indice {
+      background: var(--mx-papel);
+      border: 1px solid var(--mx-linea);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px -14px rgba(15, 17, 21, 0.08);
+    }
+
+    .indice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .indice-top b {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .indice-barra {
+      height: 3px;
+      background: var(--mx-tiza);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .indice-progreso {
+      height: 100%;
+      width: 20%;
+      background: var(--club-rojo);
+      transition: width 0.45s var(--spring);
+    }
+
+    .indice-pasos {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .paso-btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      background: var(--mx-pergamino);
+      color: var(--mx-grafito);
+      border-radius: 9px;
+      font: 600 11.5px/1.15 "General Sans", sans-serif;
+      padding: 6px 4px;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .paso-btn:active { transform: scale(0.95); }
+    .paso-btn.is-active {
+      background: var(--mx-tinta);
+      color: #fff;
+    }
+    .paso-btn.is-done:not(.is-active) {
+      background: #fff;
+      border-color: var(--mx-linea-fuerte);
+      color: var(--mx-tinta);
+    }
+
+    /* Pliego Principal */
+    .pliego {
+      background: var(--mx-papel);
+      border: 1px solid var(--mx-linea);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow:
+        0 1px 1px rgba(15, 17, 21, 0.04),
+        0 24px 48px -24px rgba(15, 17, 21, 0.12);
+    }
+
+    @media (max-width: 560px) {
+      .pliego { padding: 20px 16px; border-radius: 18px; }
+    }
+
+    .capitulo { display: none; }
+    .capitulo.is-active {
+      display: block;
+      animation: entradaPliego 0.38s var(--spring);
+    }
+
+    @keyframes entradaPliego {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cap-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--club-rojo);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .cap-titulo {
+      font-family: "Zodiak", Georgia, serif;
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      text-wrap: balance;
+    }
+
+    .cap-bajada {
+      color: var(--mx-grafito);
+      font-size: 14.5px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--mx-linea);
+    }
+
+    .bloque { margin-bottom: 22px; }
+    .bloque:last-child { margin-bottom: 0; }
+
+    .etiqueta {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mx-tinta);
+      margin-bottom: 8px;
+    }
+
+    .pista {
+      font-size: 12.5px;
+      color: var(--mx-tenue);
+      margin-bottom: 10px;
+    }
+
+    /* Tarjetas de opción estilo Sastrería Moxen (sin cards-inside-cards pesadas) */
+    .grilla-opciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 9px;
+    }
+
+    .pila-opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opcion {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 52px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--mx-pergamino);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.22s var(--spring), background 0.18s ease, border-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .opcion:hover {
+      border-color: var(--mx-linea-fuerte);
+    }
+
+    .opcion:active {
+      transform: scale(0.982);
+    }
+
+    .opcion.is-selected {
+      background: var(--club-rojo-suave);
+      border-color: var(--club-rojo);
+    }
+
+    .opcion input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border: 1.5px solid var(--mx-linea-fuerte);
+      border-radius: 6px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.2s var(--spring);
+    }
+
+    .opcion input[type="radio"] { border-radius: 50%; }
+
+    .opcion input::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: #fff;
+      transform: scale(0);
+      transition: transform 0.2s var(--spring);
+    }
+
+    .opcion input[type="radio"]::after { border-radius: 50%; width: 8px; height: 8px; }
+
+    .opcion.is-selected input {
+      background: var(--club-rojo);
+      border-color: var(--club-rojo);
+    }
+
+    .opcion.is-selected input::after {
+      transform: scale(1);
+    }
+
+    .op-titulo {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--mx-tinta);
+      line-height: 1.28;
+    }
+
+    .op-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--mx-grafito);
+      margin-top: 3px;
+      line-height: 1.38;
+    }
+
+    /* Inputs limpios */
+    .fila-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 560px) { .fila-2 { grid-template-columns: 1fr; } }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      font: 500 14.5px/1.35 "General Sans", sans-serif;
+      color: var(--mx-tinta);
+      background: var(--mx-pergamino);
+      border: 1px solid var(--mx-linea-fuerte);
+      border-radius: 10px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--mx-tinta);
+    }
+
+    textarea { min-height: 84px; resize: vertical; }
+
+    /* WIDGET INTERACTIVO 1: Pizarra Cancha XV (Puestos 1-15) */
+    .pizarra-cancha {
+      margin: 14px 0 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--mx-pergamino);
+      border: 1px solid var(--mx-linea);
+    }
+
+    .pizarra-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .pizarra-head b {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mx-grafito);
+    }
+
+    .cancha-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #f9f9f7;
+      border: 1px solid var(--mx-linea-fuerte);
+    }
+
+    .camiseta-nodo {
+      cursor: pointer;
+      transition: transform 0.28s var(--spring);
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    .camiseta-nodo:hover { transform: scale(1.12); }
+
+    .ficha-puesto-vivo {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--club-rojo);
+      background: #fff;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+    }
+
+    .ficha-puesto-vivo b {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    /* WIDGET INTERACTIVO 2: Simulador Instrumental Wellness + sRPE */
+    .simulador {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--mx-pergamino);
+      border: 1px solid var(--mx-linea);
+      margin-top: 12px;
+    }
+
+    .sim-cab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sim-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border-radius: 99px;
+      color: #fff;
+      background: var(--sem-verde);
+      transition: background 0.25s ease;
+    }
+
+    .slider-fila {
+      display: grid;
+      grid-template-columns: 128px 1fr 38px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 460px) {
+      .slider-fila { grid-template-columns: 108px 1fr 32px; font-size: 12.5px; }
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--club-rojo);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .sim-resultado {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--mx-linea);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ACTA FINAL Y COMPONENTE SELLO MOXEN */
+    .pila-acta {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .pila-acta::before,
+    .pila-acta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: #fafaf8;
+      border: 1px solid var(--mx-linea-fuerte);
+      pointer-events: none;
+    }
+    .pila-acta::before { transform: translate(5px, 7px) rotate(1.1deg); }
+    .pila-acta::after { transform: translate(-3px, 4px) rotate(-0.7deg); }
+
+    .hoja-acta {
+      position: relative;
+      z-index: 1;
+      background: #fcfcfa;
+      border: 1px solid var(--mx-linea-fuerte);
+      border-radius: 8px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 38px -18px rgba(15, 17, 21, 0.22);
+    }
+
+    .acta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--mx-tinta);
+      margin-bottom: 14px;
+    }
+
+    .acta-head small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--mx-tenue);
+      margin-bottom: 4px;
+    }
+
+    .acta-head h3 {
+      font-family: "Zodiak", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .acta-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--mx-grafito);
+      white-space: nowrap;
+    }
+
+    .acta-filas {
+      display: grid;
+      gap: 0;
+    }
+
+    .acta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--mx-linea);
+      font-size: 13.5px;
+    }
+
+    .acta-item span { color: var(--mx-grafito); flex-shrink: 0; }
+    .acta-item b { text-align: right; font-weight: 600; color: var(--mx-tinta); }
+
+    @media (max-width: 520px) {
+      .acta-item { flex-direction: column; gap: 2px; }
+      .acta-item b { text-align: left; }
+    }
+
+    .acta-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 14px;
+    }
+
+    .acta-firma {
+      display: grid;
+      gap: 4px;
+    }
+    .acta-firma svg {
+      width: 128px;
+      height: 40px;
+      border-bottom: 1px solid var(--mx-linea-fuerte);
+    }
+    .acta-firma path {
+      fill: none;
+      stroke: var(--mx-tinta);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+    }
+    .acta-firma small {
+      font-size: 11.5px;
+      color: var(--mx-tenue);
+    }
+
+    /* Sello de Goma Moxen (Adaptado con tinta Carmesí/Verde) */
+    .se-sitio { position: relative; display: inline-grid; place-items: center; }
+
+    .se-boton {
+      position: relative;
+      z-index: 2;
+      grid-area: 1 / 1;
+      width: var(--sello-ancho);
+      height: var(--sello-alto);
+      padding: 0 16px;
+      border: 0;
+      border-radius: 15px;
+      cursor: pointer;
+      color: #f8f8f6;
+      font: 600 16px/1.1 "General Sans", sans-serif;
+      letter-spacing: -0.01em;
+      background:
+        radial-gradient(120% 90% at 30% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+        linear-gradient(#26282e, #0d0e11);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+        0 5px 0 #000,
+        0 7px 0 -1px var(--club-rojo);
+      transition: transform 0.35s var(--spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .se-boton:hover { transform: translateY(-2px); }
+    .se-boton:active { transform: translateY(1px) scale(0.985); }
+
+    .se-sombra {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      pointer-events: none;
+      background: rgba(0, 0, 0, 0.45);
+      filter: blur(11px);
+      opacity: 0.45;
+      transform: translateY(10px);
+    }
+
+    .se-marca {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      pointer-events: none;
+      color: var(--club-rojo);
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-6deg);
+      filter: url(#se-tinta);
+      mix-blend-mode: multiply;
+    }
+    .se-marca.is-tinta { opacity: 0.92; }
+
+    .se-marca-cara {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      width: var(--sello-ancho);
+      height: var(--sello-alto);
+      border: 3.5px solid currentColor;
+      border-radius: 14px;
+      font: 700 18px/1 "General Sans", sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 3px #fcfcfa, inset 0 0 0 5px currentColor;
+    }
+    .se-marca svg { width: 19px; height: 19px; flex: none; }
+    .se-marca path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @media (max-width: 520px) {
+      :root { --sello-ancho: 210px; --sello-alto: 64px; }
+      .acta-pie { justify-content: center; text-align: center; }
+    }
+
+    /* Panel Post-Sello (Envío directo) */
+    .panel-envio {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      animation: entradaPliego 0.35s var(--spring);
+    }
+    .panel-envio.is-visible { display: block; }
+
+    .panel-envio h4 {
+      font-size: 15px;
+      color: #14532d;
+      margin-bottom: 4px;
+    }
+    .panel-envio p {
+      font-size: 13px;
+      color: #166534;
+      margin-bottom: 12px;
+    }
+
+    .botones-envio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    @media (max-width: 520px) { .botones-envio { grid-template-columns: 1fr; } }
+
+    .btn-wa {
+      grid-column: 1 / -1;
+      min-height: 50px;
+      border: 0;
+      border-radius: 11px;
+      background: #15803d;
+      color: #fff;
+      font: 600 15px/1.2 "General Sans", sans-serif;
+      cursor: pointer;
+      padding: 12px 18px;
+      transition: transform 0.2s var(--spring), background 0.15s ease;
+    }
+    .btn-wa:hover { background: #166534; }
+    .btn-wa:active { transform: scale(0.985); }
+
+    .btn-sec {
+      min-height: 44px;
+      border: 1px solid var(--mx-linea-fuerte);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--mx-tinta);
+      font: 600 13.5px/1.2 "General Sans", sans-serif;
+      cursor: pointer;
+      padding: 10px 14px;
+      transition: transform 0.2s var(--spring), background 0.15s ease;
+    }
+    .btn-sec:hover { background: var(--mx-pergamino); }
+    .btn-sec:active { transform: scale(0.98); }
+
+    /* Navegación inferior de capítulos */
+    .pie-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--mx-linea);
+    }
+
+    .btn-primario {
+      min-height: 48px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--mx-tinta);
+      color: #fff;
+      font: 600 14.5px/1.1 "General Sans", sans-serif;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: transform 0.22s var(--spring), background 0.18s ease;
+    }
+    .btn-primario:hover { background: var(--club-rojo); }
+    .btn-primario:active { transform: scale(0.975); }
+
+    .aviso-copia {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #14532d;
+      text-align: center;
+    }
+
+    /* Banner modo lectura cuando vos abrís el link que te manda el cliente */
+    .banner-lectura {
+      display: none;
+      background: #0f1115;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .banner-lectura.is-visible { display: flex; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="marco">
+    <div class="banner-lectura" id="bannerLectura">
+      <span>📥 <b>Modo Revisión:</b> Estás viendo las respuestas enviadas por el cliente.</span>
+      <button type="button" class="btn-sec" id="btnExportIcm" style="min-height:36px;padding:6px 12px;">Descargar JSON para ICM</button>
+    </div>
+
+    <header class="cabecera">
+      <div class="cab-meta">
+        <span class="cab-club">Universitario Rugby · Tierra del Fuego</span>
+        <span class="tabular">CUADERNO Nº 01 · PRETEMPORADA</span>
+      </div>
+      <h1>Diseño del Sistema de Pretemporada por Puesto</h1>
+      <p>Marcá cómo trabajan con el plantel para dejar configurada la app personalizada de cada jugador, el semáforo de Wellness diario y tu panel de seguimiento.</p>
+    </header>
+
+    <nav class="indice" aria-label="Progreso del relevamiento">
+      <div class="indice-top">
+        <b id="lblCapitulo">Capítulo 1 de 5 · El Plantel</b>
+        <span class="tabular" id="lblPorcentaje">20%</span>
+      </div>
+      <div class="indice-barra"><div class="indice-progreso" id="barraProgreso"></div></div>
+      <div class="indice-pasos" id="navPasos">
+        <button type="button" class="paso-btn is-active" data-step="0">1. Plantel</button>
+        <button type="button" class="paso-btn" data-step="1">2. Puestos</button>
+        <button type="button" class="paso-btn" data-step="2">3. Tests</button>
+        <button type="button" class="paso-btn" data-step="3">4. Wellness</button>
+        <button type="button" class="paso-btn" data-step="4">5. Acta</button>
+      </div>
+    </nav>
+
+    <form id="formRugby" class="pliego" onsubmit="return false;">
+      <!-- CAPÍTULO 1: PLANTEL Y SEMANA -->
+      <section class="capitulo is-active" data-pane="0">
+        <span class="cap-num">01 / Alcance del Club</span>
+        <h2 class="cap-titulo">Plantel, divisiones y semana tipo</h2>
+        <p class="cap-bajada">Definimos cuántos jugadores van a tener su perfil activo y cómo se reparte la carga semanal de pretemporada.</p>
+
+        <div class="fila-2 bloque">
+          <div>
+            <label class="etiqueta" for="nombrePf">Tu nombre y rol</label>
+            <input type="text" id="nombrePf" placeholder="Ej: Profe Martín · PF Plantel Superior" />
+          </div>
+          <div>
+            <label class="etiqueta" for="cantidadJugadores">Jugadores activos estimados</label>
+            <select id="cantidadJugadores">
+              <option value="25 a 40 jugadores">25 a 40 jugadores (1 plantel)</option>
+              <option value="40 a 65 jugadores (Primera + Intermedia)" selected>40 a 65 jugadores (Primera + Intermedia)</option>
+              <option value="65 a 110 jugadores (Superior + Juveniles)">65 a 110 jugadores (Superior + Juveniles)</option>
+              <option value="Más de 110 jugadores">Más de 110 jugadores</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <span class="etiqueta">¿Qué divisiones entran en esta etapa? (Podés elegir varias)</span>
+          <div class="grilla-opciones">
+            <label class="opcion is-selected">
+              <input type="checkbox" name="divisiones" value="Plantel Superior" checked />
+              <span>
+                <span class="op-titulo">Plantel Superior</span>
+                <span class="op-desc">Primera e Intermedia con prescripción completa de fuerza y pasadas.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="checkbox" name="divisiones" value="Juveniles M17 / M19" />
+              <span>
+                <span class="op-titulo">Juveniles M17 / M19</span>
+                <span class="op-desc">Cargas reguladas por técnica/RIR y foco preventivo de desarrollo.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="checkbox" name="divisiones" value="Femenino / Seven" />
+              <span>
+                <span class="op-titulo">Femenino / Seven</span>
+                <span class="op-desc">Perfil de alta velocidad, RSA y demandas metabólicas de 7s.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="fila-2 bloque">
+          <div>
+            <label class="etiqueta" for="semanasPre">Duración de la pretemporada</label>
+            <select id="semanasPre">
+              <option value="6 semanas">6 semanas</option>
+              <option value="8 semanas (Enero + Febrero)" selected>8 semanas (Enero + Febrero)</option>
+              <option value="10 a 12 semanas">10 a 12 semanas</option>
+              <option value="Pretemporada + Temporada anual">Pretemporada + Temporada de partidos</option>
+            </select>
+          </div>
+          <div>
+            <label class="etiqueta" for="frecuenciaSemanal">Esquema semanal base</label>
+            <select id="frecuenciaSemanal">
+              <option value="3 Gym + 2 Campo">3 Gimnasio + 2 Campo / Club</option>
+              <option value="3 Gym + 3 Campo/Pasadas" selected>3 Gimnasio + 3 Campo / Pasadas</option>
+              <option value="2 Gym + 3 Campo">2 Gimnasio + 3 Campo / Club</option>
+              <option value="Flexible por jugador">Flexible según disponibilidad del jugador</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 2: PUESTOS CON CANCHA INTERACTIVA -->
+      <section class="capitulo" data-pane="1">
+        <span class="cap-num">02 / Individualización</span>
+        <h2 class="cap-titulo">Personalización por puesto (1 al 15)</h2>
+        <p class="cap-bajada">Tocá un esquema o cualquier camiseta en la cancha para previsualizar cómo cambia el entrenamiento según el puesto.</p>
+
+        <div class="bloque">
+          <span class="etiqueta">Nivel de diferenciación posicional en la app</span>
+          <div class="pila-opciones" id="selectorEsquemaPuestos">
+            <label class="opcion is-selected">
+              <input type="radio" name="esquemaPuestos" value="5 Grupos: 1ª Línea (1-3), 2ª Línea (4-5), 3ª Línea (6-8), Medios (9-10), Tres Cuartos/Fondo (11-15)" data-mode="5" checked />
+              <span>
+                <span class="op-titulo">5 Grupos Posicionales (Recomendado Rugby XV)</span>
+                <span class="op-desc">1ª Línea · 2ª Línea · 3ª Línea · Medios (9-10) · Centros/Wings/Fullback (11-15).</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="esquemaPuestos" value="3 Grupos: Cinco Grandes (1-5), Híbridos (6-8 y 9-10), Velocistas (11-15)" data-mode="3" />
+              <span>
+                <span class="op-titulo">3 Grupos (Cinco Grandes · Mixtos · Velocistas)</span>
+                <span class="op-desc">Agrupa fuerza pesada/scrum, motor aeróbico alto y sprint exterior.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="esquemaPuestos" value="2 Grupos: Forwards (1-8) vs Backs (9-15)" data-mode="2" />
+              <span>
+                <span class="op-titulo">2 Grupos simples (Forwards vs. Backs)</span>
+                <span class="op-desc">Un solo corte entre pack y línea para simplificar logística en gimnasio.</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Pizarra SVG interactiva de los 15 puestos -->
+          <div class="pizarra-cancha">
+            <div class="pizarra-head">
+              <b>Vista previa en cancha · Tocá un número (1–15)</b>
+              <span class="tabular" id="badgeModoCancha">5 bloques activos</span>
+            </div>
+            <svg class="cancha-svg" viewBox="0 0 360 220" role="img" aria-label="Formación de rugby del 1 al 15">
+              <!-- Líneas reglamentarias sutiles -->
+              <rect x="8" y="8" width="344" height="204" rx="6" fill="none" stroke="rgba(15,17,21,0.14)" stroke-width="1.2"/>
+              <line x1="8" y1="58" x2="352" y2="58" stroke="rgba(15,17,21,0.10)" stroke-dasharray="4 4"/>
+              <line x1="8" y1="110" x2="352" y2="110" stroke="rgba(15,17,21,0.16)" stroke-width="1.2"/>
+              <line x1="8" y1="165" x2="352" y2="165" stroke="rgba(15,17,21,0.10)" stroke-dasharray="4 4"/>
+              <g id="nodosQuince"></g>
+            </svg>
+            <div class="ficha-puesto-vivo" id="fichaPuestoDetalle">
+              <b>Pilares y Hooker (1, 2, 3) · Primera Línea</b>
+              <span>Gym: Fuerza axial pesada + Cuello isométrico 4 vías · Campo: Pasadas cortas con alta densidad + levantarse del piso.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <span class="etiqueta">¿Qué debe adaptar la app según el puesto de cada jugador?</span>
+          <div class="grilla-opciones">
+            <label class="opcion is-selected">
+              <input type="checkbox" name="adaptacionesPuesto" value="Bloque preventivo inicial (Cuello, Hombros, Isquios)" checked />
+              <span><span class="op-titulo">Prevención específica</span><span class="op-desc">Cuello/lumbar en el pack; isquios/aductores en backs.</span></span>
+            </label>
+            <label class="opcion is-selected">
+              <input type="checkbox" name="adaptacionesPuesto" value="Metros y tiempos objetivo en pasadas (MAS)" checked />
+              <span><span class="op-titulo">Distancias de pasadas</span><span class="op-desc">Conos y tiempos ajustados al puesto y su test físico.</span></span>
+            </label>
+            <label class="opcion is-selected">
+              <input type="checkbox" name="adaptacionesPuesto" value="Ejercicios accesorios y repes en Gimnasio" checked />
+              <span><span class="op-titulo">Accesorios de gimnasio</span><span class="op-desc">Empuje/trineo vs. pliometría reactiva y sprint.</span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 3: EVALUACIONES Y SEGUIMIENTO PF -->
+      <section class="capitulo" data-pane="2">
+        <span class="cap-num">03 / Medición y Tablero PF</span>
+        <h2 class="cap-titulo">Tests físicos y modalidad de seguimiento</h2>
+        <p class="cap-bajada">Cómo tomamos el punto de partida físico y dónde querés consultar el progreso de cada jugador.</p>
+
+        <div class="bloque">
+          <span class="etiqueta">Tests de campo que utilizan en pretemporada</span>
+          <div class="grilla-opciones">
+            <label class="opcion is-selected">
+              <input type="checkbox" name="testsCampo" value="Test Bronco (1200m shuttle)" checked />
+              <span><span class="op-titulo">Test Bronco (1200 m)</span><span class="op-desc">20-40-60 m × 5. Estima VAM/MAS directo en cancha.</span></span>
+            </label>
+            <label class="opcion is-selected">
+              <input type="checkbox" name="testsCampo" value="Pasadas de 200 m" checked />
+              <span><span class="op-titulo">Pasadas de 200 m</span><span class="op-desc">Control de tiempos y fatiga entre repeticiones.</span></span>
+            </label>
+            <label class="opcion">
+              <input type="checkbox" name="testsCampo" value="Yo-Yo IR1 / 30-15 IFT" />
+              <span><span class="op-titulo">Yo-Yo Test / 30-15 IFT</span><span class="op-desc">Intermitente progresivo con recuperación corta.</span></span>
+            </label>
+            <label class="opcion">
+              <input type="checkbox" name="testsCampo" value="1000m / 1500m contrarreloj" />
+              <span><span class="op-titulo">Test 1000 m / 1500 m</span><span class="op-desc">Cálculo lineal directo de Velocidad Aeróbica Máxima.</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <span class="etiqueta">¿Cómo querés seguir a todos los jugadores desde tu lugar de PF / Staff?</span>
+          <div class="pila-opciones">
+            <label class="opcion is-selected">
+              <input type="radio" name="modoSeguimiento" value="Panel Web del PF en vivo (cada jugador entra con PIN y sincroniza offline/online)" checked />
+              <span>
+                <span class="op-titulo">Panel Web del PF en tiempo real (Recomendado)</span>
+                <span class="op-desc">Cada jugador entra con su nombre/PIN de 4 dígitos (funciona sin señal en el gym). Vos abrís tu panel y ves semáforo del día, asistencia y cargas de todo el plantel.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="modoSeguimiento" value="Sincronización automática con Google Sheets del Club" />
+              <span>
+                <span class="op-titulo">Conectado directo a una Planilla Google Sheets del Club</span>
+                <span class="op-desc">Cada check-in y entrenamiento completado impacta automáticamente en una hoja de cálculo compartida con el staff.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="modoSeguimiento" value="Reporte individual por WhatsApp al terminar" />
+              <span>
+                <span class="op-titulo">Reporte directo por WhatsApp sin base central</span>
+                <span class="op-desc">Al cerrar su sesión o semana, el jugador envía su ficha resumen en 1 toque al grupo o al PF.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 4: WELLNESS Y sRPE CON SIMULADOR EN VIVO -->
+      <section class="capitulo" data-pane="3">
+        <span class="cap-num">04 / Carga Interna y Prevención</span>
+        <h2 class="cap-titulo">Wellness matutino y esfuerzo percibido (sRPE)</h2>
+        <p class="cap-bajada">Probá los deslizadores de abajo para ver cómo respondería la app cuando un jugador llega cargado a entrenar.</p>
+
+        <div class="simulador">
+          <div class="sim-cab">
+            <b style="font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;">Simulador interactivo del jugador</b>
+            <span class="sim-tag" id="simSemaforo">VERDE · 16/20</span>
+          </div>
+
+          <div class="slider-fila">
+            <span>Sueño anoche</span>
+            <input type="range" id="simSueno" min="1" max="5" value="4" />
+            <b class="tabular" id="valSueno">4/5</b>
+          </div>
+          <div class="slider-fila">
+            <span>Energía / Frescura</span>
+            <input type="range" id="simEnergia" min="1" max="5" value="4" />
+            <b class="tabular" id="valEnergia">4/5</b>
+          </div>
+          <div class="slider-fila">
+            <span>Estado muscular</span>
+            <input type="range" id="simDolor" min="1" max="5" value="4" />
+            <b class="tabular" id="valDolor">4/5</b>
+          </div>
+          <div class="slider-fila">
+            <span>Ánimo / Estrés</span>
+            <input type="range" id="simEstres" min="1" max="5" value="4" />
+            <b class="tabular" id="valEstres">4/5</b>
+          </div>
+
+          <div class="sim-resultado">
+            <span id="simAccionTexto"><b>Plan al 100%:</b> Habilitado para buscar progresión de kilos y pasadas completas.</span>
+          </div>
+        </div>
+
+        <div class="bloque" style="margin-top:18px;">
+          <span class="etiqueta">¿Qué regla querés aplicar cuando un jugador da Amarillo o Rojo?</span>
+          <div class="pila-opciones">
+            <label class="opcion is-selected">
+              <input type="radio" name="reglaWellness" value="Autorregulación automática sugerida (-1 serie/vuelta) + Alerta al PF" checked />
+              <span>
+                <span class="op-titulo">Sugerir recorte automático + Avisar al PF</span>
+                <span class="op-desc">En Amarillo baja 1 vuelta/serie (criterio UAR); en Rojo propone movilidad/regenerativo y lo destaca arriba en tu tablero.</span>
+              </span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="reglaWellness" value="Solo alertar al PF sin modificar la rutina automáticamente" />
+              <span>
+                <span class="op-titulo">Solo mostrar alerta en el tablero del PF</span>
+                <span class="op-desc">Mantiene la sesión igual y el PF decide en persona si le modifica el trabajo.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <span class="etiqueta">Control post-sesión de Percepción Subjetiva del Esfuerzo (sRPE 1–10)</span>
+          <div class="grilla-opciones">
+            <label class="opcion is-selected">
+              <input type="checkbox" name="usoSrpe" value="Pedir RPE (1-10) + minutos al cerrar Gimnasio y Campo" checked />
+              <span><span class="op-titulo">Registrar sRPE × Minutos</span><span class="op-desc">Calcula unidades de carga interna de cada sesión en 5 segundos.</span></span>
+            </label>
+            <label class="opcion is-selected">
+              <input type="checkbox" name="usoSrpe" value="Alerta de picos semanales (ACWR aguda vs crónica)" checked />
+              <span><span class="op-titulo">Vigilar picos semanales (ACWR)</span><span class="op-desc">Detecta saltos bruscos de carga que disparan riesgo de desgarro.</span></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO 5: ACTA EDITORIAL + SELLO MOXEN -->
+      <section class="capitulo" data-pane="4">
+        <span class="cap-num">05 / Confirmación</span>
+        <h2 class="cap-titulo">Hoja de definición lista para estampar</h2>
+        <p class="cap-bajada">Sumá cualquier detalle particular del club y tocá el sello para confirmar y enviarme tus respuestas.</p>
+
+        <div class="fila-2 bloque">
+          <div>
+            <label class="etiqueta" for="fechaInicio">¿Cuándo quieren arrancar a usarla?</label>
+            <input type="text" id="fechaInicio" placeholder="Ej: 15 de Enero / Inmediato" />
+          </div>
+          <div>
+            <label class="etiqueta" for="notasClub">Notas del gimnasio, clima o cancha (opcional)</label>
+            <input type="text" id="notasClub" placeholder="Ej: Días bajo techo por viento, elementos disponibles..." />
+          </div>
+        </div>
+
+        <div class="pila-acta">
+          <article class="hoja-acta" data-sello-papel>
+            <header class="acta-head">
+              <div>
+                <small>Ficha Técnica de Relevamiento</small>
+                <h3>Plan Rugby · Pretemporada</h3>
+              </div>
+              <span class="acta-num">ACTA #<span id="numActa">0104</span></span>
+            </header>
+
+            <div class="acta-filas" id="resumenFilas"></div>
+
+            <footer class="acta-pie">
+              <div class="acta-firma">
+                <svg viewBox="0 0 170 54" aria-hidden="true">
+                  <path d="M6 39c14-2 18-26 28-24s-6 26 4 26 13-22 21-20-4 18 4 18 12-12 20-12 6 8 14 8 19-6 31-10c8-3 20-5 36-6"/>
+                </svg>
+                <small id="firmaNombre">Preparación Física · Universitario Rugby</small>
+              </div>
+
+              <button class="se-boton" type="button" id="btnSello" data-sello="Confirmado">
+                Estampar y enviar
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <div class="panel-envio" id="panelEnvio">
+          <h4 id="tituloEstadoEnvio">✓ Acta estampada y registrada</h4>
+          <p id="descEstadoEnvio">Tocá el botón verde para mandarme la ficha directo por WhatsApp (ya incluye tu link de respaldo con todas las respuestas).</p>
+          <div class="botones-envio">
+            <button type="button" class="btn-wa" id="btnEnviarWa">📲 Enviar ficha ahora por WhatsApp</button>
+            <button type="button" class="btn-sec" id="btnCopiarTexto">📋 Copiar resumen + link</button>
+            <button type="button" class="btn-sec" id="btnDescargarJson">💾 Guardar respaldo JSON</button>
+          </div>
+          <div class="aviso-copia" id="avisoCopia">Copiado al portapapeles.</div>
+        </div>
+      </section>
+
+      <div class="pie-nav" id="pieNav">
+        <button type="button" class="btn-sec" id="btnAnterior" style="visibility:hidden;">← Capítulo anterior</button>
+        <button type="button" class="btn-primario" id="btnSiguiente">Siguiente capítulo →</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. Motor Sello · Moxen (Tinta procedural SVG + Golpe físico Web Animations)
+       ===================================================================== */
+    function crearSelloMoxen(boton, alEstampar) {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const SUAVE = 'cubic-bezier(.22, 1, .36, 1)';
+      const PALOMITA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></svg>';
+      const GOLPE = 920;
+      const CONTACTO = 0.42;
+      const GIRO = 'translate(-50%, -50%) rotate(-6deg)';
+
+      if (!document.getElementById('se-tinta')) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+        svg.innerHTML =
+          '<filter id="se-tinta" x="-8%" y="-15%" width="116%" height="130%">' +
+            '<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="onda"/>' +
+            '<feDisplacementMap in="SourceGraphic" in2="onda" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="borde"/>' +
+            '<feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" result="grano"/>' +
+            '<feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5.5 0 0 0 4.3" result="poros"/>' +
+            '<feComposite in="borde" in2="poros" operator="in"/>' +
+          '</filter>';
+        document.body.appendChild(svg);
+      }
+
+      const papel = boton.closest('[data-sello-papel]');
+      const sitio = document.createElement('span');
+      sitio.className = 'se-sitio';
+      boton.replaceWith(sitio);
+      const sombra = document.createElement('span');
+      sombra.className = 'se-sombra';
+      const marca = document.createElement('span');
+      marca.className = 'se-marca';
+      marca.innerHTML = '<span class="se-marca-cara">' + PALOMITA + '<span>' + (boton.dataset.sello || 'Confirmado') + '</span></span>';
+      sitio.append(marca, sombra, boton);
+
+      let estampado = false;
+
+      boton.addEventListener('click', () => {
+        if (estampado) {
+          if (alEstampar) alEstampar();
+          return;
+        }
+        estampado = true;
+
+        if (reduce) {
+          boton.style.visibility = sombra.style.visibility = 'hidden';
+          marca.classList.add('is-tinta');
+          if (alEstampar) alEstampar();
+          return;
+        }
+
+        const animMano = boton.animate([
+          { offset: 0, transform: 'none', opacity: 1, easing: 'cubic-bezier(.3, 0, .2, 1)' },
+          { offset: 0.3, transform: 'translateY(-26px) scale(1.08) rotate(-2deg)', opacity: 1, easing: 'cubic-bezier(.75, 0, 1, .55)' },
+          { offset: CONTACTO, transform: 'translateY(3px) scale(.95, .935) rotate(-6deg)', opacity: 1, easing: 'ease-out' },
+          { offset: 0.56, transform: 'translateY(3px) scale(.96) rotate(-6.4deg)', opacity: 1 },
+          { offset: 0.85, transform: 'translate(36px, -72px) scale(1.16) rotate(3deg)', opacity: 1 },
+          { offset: 1, transform: 'translate(48px, -96px) scale(1.22) rotate(6deg)', opacity: 0 }
+        ], { duration: GOLPE, fill: 'forwards' });
+
+        sombra.animate([
+          { offset: 0, transform: 'translateY(10px) scale(1)', opacity: 0.45 },
+          { offset: 0.3, transform: 'translate(8px, 36px) scale(1.12)', opacity: 0.2 },
+          { offset: CONTACTO, transform: 'translateY(2px) scale(.94) rotate(-6deg)', opacity: 0.72 },
+          { offset: 0.58, transform: 'translateY(2px) scale(.94) rotate(-6deg)', opacity: 0.72 },
+          { offset: 1, transform: 'translate(44px, 54px) scale(1.3)', opacity: 0 }
+        ], { duration: GOLPE, fill: 'forwards' });
+
+        setTimeout(() => {
+          marca.classList.add('is-tinta');
+          marca.animate([
+            { opacity: 0, transform: GIRO + ' scale(1.06)' },
+            { opacity: 1, transform: GIRO + ' scale(1)', offset: 0.35 },
+            { opacity: 0.92, transform: GIRO + ' scale(1)' }
+          ], { duration: 820, easing: SUAVE });
+
+          if (papel) {
+            papel.animate([
+              { transform: 'none' },
+              { transform: 'translateY(4px) rotate(-.25deg) scale(.996)', offset: 0.24 },
+              { transform: 'translateY(-1px) rotate(.08deg)', offset: 0.58 },
+              { transform: 'none' }
+            ], { duration: 450, easing: 'ease-out' });
+          }
+        }, GOLPE * CONTACTO);
+
+        animMano.onfinish = () => {
+          boton.style.visibility = 'hidden';
+          if (alEstampar) alEstampar();
+        };
+      });
+    }
+
+    /* =====================================================================
+       2. Pizarra Interactiva Rugby XV (Posiciones 1 al 15)
+       ===================================================================== */
+    const POSICIONES_XV = [
+      { n: 1, x: 115, y: 34, g5: 0, g3: 0, g2: 0 },
+      { n: 2, x: 180, y: 34, g5: 0, g3: 0, g2: 0 },
+      { n: 3, x: 245, y: 34, g5: 0, g3: 0, g2: 0 },
+      { n: 4, x: 145, y: 66, g5: 1, g3: 0, g2: 0 },
+      { n: 5, x: 215, y: 66, g5: 1, g3: 0, g2: 0 },
+      { n: 6, x: 95,  y: 96, g5: 2, g3: 1, g2: 0 },
+      { n: 8, x: 180, y: 100, g5: 2, g3: 1, g2: 0 },
+      { n: 7, x: 265, y: 96, g5: 2, g3: 1, g2: 0 },
+      { n: 9, x: 155, y: 132, g5: 3, g3: 1, g2: 1 },
+      { n: 10, x: 205, y: 144, g5: 3, g3: 1, g2: 1 },
+      { n: 11, x: 52,  y: 176, g5: 4, g3: 2, g2: 1 },
+      { n: 12, x: 145, y: 168, g5: 4, g3: 2, g2: 1 },
+      { n: 13, x: 225, y: 174, g5: 4, g3: 2, g2: 1 },
+      { n: 14, x: 308, y: 176, g5: 4, g3: 2, g2: 1 },
+      { n: 15, x: 180, y: 198, g5: 4, g3: 2, g2: 1 }
+    ];
+
+    const COLORES_GRUPO = ['#c8102e', '#1d4ed8', '#0f766e', '#b45309', '#6d28d9'];
+
+    const INFO_GRUPOS = {
+      5: [
+        { t: 'Primera Línea (1, 2, 3)', d: 'Gym: Fuerza máxima axial + Cuello isométrico 4 vías · Campo: Pasadas cortas de alta densidad + levantarse del suelo.' },
+        { t: 'Segunda Línea (4, 5)', d: 'Gym: Bisagra pesada, empuje vertical y potencia de salto (lineout) · Campo: Intermitentes 100–110% VAM + transiciones.' },
+        { t: 'Tercera Línea (6, 7, 8)', d: 'Gym: Potencia balística + coraza escapular/hombros (alto volumen de tackle) · Campo: Motor aeróbico alto + RSA.' },
+        { t: 'Medios Conductores (9, 10)', d: 'Gym: Potencia reactiva, core rotacional y freno excéntrico · Campo: Mayor kilometraje intermitente 115–120% VAM y COD.' },
+        { t: 'Tres Cuartos y Fondo (11–15)', d: 'Gym: Explosividad y prevención excéntrica de isquiotibiales (Nordic/RDL) · Campo: Sprints >90% Vmax y High-Speed Running.' }
+      ],
+      3: [
+        { t: 'Cinco Grandes (1 al 5)', d: 'Fuerza pesada estructural, cuello/core anti-flexión para scrum y bloques intermitentes cortos.' },
+        { t: 'Híbridos de Motor Alto (6, 7, 8, 9, 10)', d: 'Alta repetición de esfuerzos, potencia reactiva, cambios de dirección y volumen aeróbico superior.' },
+        { t: 'Velocistas Exteriores (11 al 15)', d: 'Exposición semanal a velocidad máxima, potencia elástica y blindaje de isquiotibiales.' }
+      ],
+      2: [
+        { t: 'Pack de Forwards (1 al 8)', d: 'Énfasis en fuerza máxima, empuje/tracción pesada, cuello/hombros y pasadas con densidad de contacto.' },
+        { t: 'Línea de Backs (9 al 15)', d: 'Énfasis en velocidad, potencia reactiva, agilidad, isquiotibiales y metros de carrera rápida.' }
+      ]
+    };
+
+    const gQuince = document.getElementById('nodosQuince');
+    const fichaPuesto = document.getElementById('fichaPuestoDetalle');
+    const badgeModoCancha = document.getElementById('badgeModoCancha');
+    let modoCanchaActual = 5;
+    let puestoSeleccionado = 1;
+
+    function renderCancha() {
+      gQuince.innerHTML = '';
+      badgeModoCancha.textContent = `${modoCanchaActual} bloques activos`;
+      POSICIONES_XV.forEach((p) => {
+        const idxGrupo = modoCanchaActual === 5 ? p.g5 : (modoCanchaActual === 3 ? p.g3 : p.g2);
+        const col = COLORES_GRUPO[idxGrupo];
+        const activo = p.n === puestoSeleccionado;
+        const ns = 'http://www.w3.org/2000/svg';
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('class', 'camiseta-nodo');
+        g.innerHTML =
+          (activo ? `<circle cx="${p.x}" cy="${p.y}" r="16.5" fill="none" stroke="#0f1115" stroke-width="2"/>` : '') +
+          `<circle cx="${p.x}" cy="${p.y}" r="12.5" fill="${col}"/>` +
+          `<text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">${p.n}</text>`;
+        g.addEventListener('click', () => {
+          puestoSeleccionado = p.n;
+          renderCancha();
+        });
+        gQuince.appendChild(g);
+      });
+
+      const pObj = POSICIONES_XV.find((x) => x.n === puestoSeleccionado) || POSICIONES_XV[0];
+      const gIdx = modoCanchaActual === 5 ? pObj.g5 : (modoCanchaActual === 3 ? pObj.g3 : pObj.g2);
+      const info = INFO_GRUPOS[modoCanchaActual][gIdx];
+      fichaPuesto.style.borderLeftColor = COLORES_GRUPO[gIdx];
+      fichaPuesto.innerHTML = `<b>Camiseta #${pObj.n} · ${info.t}</b><span>${info.d}</span>`;
+    }
+
+    document.querySelectorAll('input[name="esquemaPuestos"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        modoCanchaActual = Number(radio.dataset.mode || 5);
+        renderCancha();
+      });
+    });
+
+    /* =====================================================================
+       3. Simulador Wellness en Vivo
+       ===================================================================== */
+    const sliders = ['simSueno', 'simEnergia', 'simDolor', 'simEstres'];
+    function actualizarSimulador() {
+      const v1 = +document.getElementById('simSueno').value;
+      const v2 = +document.getElementById('simEnergia').value;
+      const v3 = +document.getElementById('simDolor').value;
+      const v4 = +document.getElementById('simEstres').value;
+      document.getElementById('valSueno').textContent = `${v1}/5`;
+      document.getElementById('valEnergia').textContent = `${v2}/5`;
+      document.getElementById('valDolor').textContent = `${v3}/5`;
+      document.getElementById('valEstres').textContent = `${v4}/5`;
+
+      const total = v1 + v2 + v3 + v4;
+      const tag = document.getElementById('simSemaforo');
+      const txt = document.getElementById('simAccionTexto');
+
+      if (total >= 15 && v3 >= 3) {
+        tag.textContent = `VERDE · ${total}/20`;
+        tag.style.background = 'var(--sem-verde)';
+        txt.innerHTML = '<b>Plan al 100%:</b> Jugador recuperado. Mantiene series completas y objetivo de carga.';
+      } else if (total >= 11 && v3 >= 2) {
+        tag.textContent = `AMARILLO · ${total}/20`;
+        tag.style.background = 'var(--sem-ambar)';
+        txt.innerHTML = '<b>Ajuste preventivo (-1 vuelta):</b> Recorta 20% de volumen hoy (criterio UAR) y avisa al PF.';
+      } else {
+        tag.textContent = `ROJO · ${total}/20`;
+        tag.style.background = 'var(--sem-rojo)';
+        txt.innerHTML = '<b>Alerta Roja al PF:</b> Pasa la sesión del día a Movilidad / Sin impacto para evitar lesión.';
+      }
+    }
+    sliders.forEach((id) => document.getElementById(id).addEventListener('input', actualizarSimulador));
+
+    /* =====================================================================
+       4. Gestión de Pasos, Persistencia, Link Codificado y Webhook
+       ===================================================================== */
+    const CLAVE_LOCAL = 'icm_rugby_moxen_v1';
+    const form = document.getElementById('formRugby');
+    const capitulos = Array.from(document.querySelectorAll('.capitulo'));
+    const botonesPaso = Array.from(document.querySelectorAll('.paso-btn'));
+    const titulosCap = [
+      'Capítulo 1 de 5 · El Plantel',
+      'Capítulo 2 de 5 · Puestos (1 al 15)',
+      'Capítulo 3 de 5 · Tests y Tablero PF',
+      'Capítulo 4 de 5 · Wellness y sRPE',
+      'Capítulo 5 de 5 · Acta y Sello'
+    ];
+    let pasoActual = 0;
+
+    function sincronizarSeleccionVisual() {
+      document.querySelectorAll('.opcion').forEach((op) => {
+        const inp = op.querySelector('input');
+        if (inp) op.classList.toggle('is-selected', inp.checked);
+      });
+    }
+
+    function recolectarRespuestas() {
+      const checks = (name) => Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((e) => e.value);
+      const radio = (name) => {
+        const el = form.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : '';
+      };
+      return {
+        proyecto: 'plan-rugby-pretemporada',
+        cliente: 'universitario-rugby',
+        fecha: new Date().toISOString().slice(0, 10),
+        contacto: document.getElementById('nombrePf').value.trim() || 'Staff Universitario Rugby',
+        plantel: document.getElementById('cantidadJugadores').value,
+        divisiones: checks('divisiones'),
+        duracion: document.getElementById('semanasPre').value,
+        semana: document.getElementById('frecuenciaSemanal').value,
+        puestos: radio('esquemaPuestos'),
+        adaptaciones: checks('adaptacionesPuesto'),
+        tests: checks('testsCampo'),
+        seguimiento_pf: radio('modoSeguimiento'),
+        regla_wellness: radio('reglaWellness'),
+        srpe: checks('usoSrpe'),
+        inicio: document.getElementById('fechaInicio').value.trim() || 'A coordinar',
+        notas: document.getElementById('notasClub').value.trim() || 'Sin observaciones extras'
+      };
+    }
+
+    function codificarEnUrl(datos) {
+      try {
+        const json = JSON.stringify(datos);
+        const b64 = btoa(unescape(encodeURIComponent(json)));
+        const base = window.location.origin + window.location.pathname;
+        return `${base}#r=${b64}`;
+      } catch (_) {
+        return window.location.href;
+      }
+    }
+
+    function poblarActa() {
+      const d = recolectarRespuestas();
+      document.getElementById('firmaNombre').textContent = d.contacto;
+      const filas = [
+        ['Plantel y divisiones', `${d.plantel} · ${(d.divisiones || []).join(', ') || 'Sin marcar'}`],
+        ['Bloque semanal', `${d.duracion} (${d.semana})`],
+        ['Esquema por puesto', d.puestos],
+        ['Qué cambia por puesto', (d.adaptaciones || []).join(' + ') || 'Base general'],
+        ['Evaluaciones campo', (d.tests || []).join(', ') || 'Por definir'],
+        ['Wellness & sRPE', `${d.regla_wellness} · ${(d.srpe || []).length ? 'Con sRPE/ACWR' : 'Solo Wellness'}`],
+        ['Seguimiento del PF', d.seguimiento_pf],
+        ['Fecha objetivo', d.inicio]
+      ];
+      document.getElementById('resumenFilas').innerHTML = filas
+        .map(([k, v]) => `<div class="acta-item"><span>${k}</span><b>${v}</b></div>`)
+        .join('');
+    }
+
+    function armarTextoWhatsapp(d) {
+      const linkEspejo = codificarEnUrl(d);
+      return [
+        '🏉 *ACTA DE DEFINICIÓN · PLAN RUGBY*',
+        `👤 *Responsable:* ${d.contacto}`,
+        '',
+        `• *Plantel:* ${d.plantel} (${(d.divisiones || []).join(', ')})`,
+        `• *Pretemporada:* ${d.duracion} · ${d.semana}`,
+        `• *Puestos:* ${d.puestos}`,
+        `• *Adaptación:* ${(d.adaptaciones || []).join(', ')}`,
+        `• *Tests:* ${(d.tests || []).join(', ')}`,
+        `• *Wellness/sRPE:* ${d.regla_wellness}`,
+        `• *Vista PF:* ${d.seguimiento_pf}`,
+        `• *Arranque:* ${d.inicio}`,
+        `• *Notas:* ${d.notas}`,
+        '',
+        '🔗 *Ficha interactiva completa:*',
+        linkEspejo
+      ].join('\n');
+    }
+
+    function irAPaso(n) {
+      pasoActual = Math.max(0, Math.min(4, n));
+      capitulos.forEach((c, i) => c.classList.toggle('is-active', i === pasoActual));
+      botonesPaso.forEach((b, i) => {
+        b.classList.toggle('is-active', i === pasoActual);
+        b.classList.toggle('is-done', i < pasoActual);
+      });
+      const pct = (pasoActual + 1) * 20;
+      document.getElementById('lblCapitulo').textContent = titulosCap[pasoActual];
+      document.getElementById('lblPorcentaje').textContent = `${pct}%`;
+      document.getElementById('barraProgreso').style.width = `${pct}%`;
+      document.getElementById('btnAnterior').style.visibility = pasoActual === 0 ? 'hidden' : 'visible';
+      document.getElementById('btnSiguiente').style.display = pasoActual === 4 ? 'none' : 'inline-flex';
+      if (pasoActual === 4) poblarActa();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnAnterior').addEventListener('click', () => irAPaso(pasoActual - 1));
+    document.getElementById('btnSiguiente').addEventListener('click', () => irAPaso(pasoActual + 1));
+    botonesPaso.forEach((b) => b.addEventListener('click', () => irAPaso(+b.dataset.step)));
+
+    form.addEventListener('change', () => {
+      sincronizarSeleccionVisual();
+      try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(recolectarRespuestas())); } catch (_) {}
+      if (pasoActual === 4) poblarActa();
+    });
+
+    form.addEventListener('input', () => {
+      try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(recolectarRespuestas())); } catch (_) {}
+      if (pasoActual === 4) poblarActa();
+    });
+
+    function aplicarDatosEnFormulario(d) {
+      if (!d) return;
+      if (d.contacto && d.contacto !== 'Staff Universitario Rugby') document.getElementById('nombrePf').value = d.contacto;
+      if (d.plantel) document.getElementById('cantidadJugadores').value = d.plantel;
+      if (d.duracion) document.getElementById('semanasPre').value = d.duracion;
+      if (d.semana) document.getElementById('frecuenciaSemanal').value = d.semana;
+      if (d.inicio && d.inicio !== 'A coordinar') document.getElementById('fechaInicio').value = d.inicio;
+      if (d.notas && d.notas !== 'Sin observaciones extras') document.getElementById('notasClub').value = d.notas;
+
+      const setChecks = (name, vals) => {
+        if (!Array.isArray(vals)) return;
+        form.querySelectorAll(`input[name="${name}"]`).forEach((el) => { el.checked = vals.includes(el.value); });
+      };
+      const setRadio = (name, val) => {
+        if (!val) return;
+        form.querySelectorAll(`input[name="${name}"]`).forEach((el) => {
+          el.checked = el.value === val;
+          if (el.checked && el.dataset.mode) modoCanchaActual = +el.dataset.mode;
+        });
+      };
+
+      setChecks('divisiones', d.divisiones);
+      setRadio('esquemaPuestos', d.puestos);
+      setChecks('adaptacionesPuesto', d.adaptaciones);
+      setChecks('testsCampo', d.tests);
+      setRadio('modoSeguimiento', d.seguimiento_pf);
+      setRadio('reglaWellness', d.regla_wellness);
+      setChecks('usoSrpe', d.srpe);
+      sincronizarSeleccionVisual();
+      renderCancha();
+    }
+
+    // Si se abre un link con #r=... (enviado por el cliente), cargar respuestas directo en el Acta
+    (function inicializarEstado() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#r=')) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(hash.slice(3)))));
+          aplicarDatosEnFormulario(decoded);
+          document.getElementById('bannerLectura').classList.add('is-visible');
+          irAPaso(4);
+          return;
+        } catch (_) {}
+      }
+      try {
+        const guardado = localStorage.getItem(CLAVE_LOCAL);
+        if (guardado) aplicarDatosEnFormulario(JSON.parse(guardado));
+      } catch (_) {}
+      renderCancha();
+      actualizarSimulador();
+    })();
+
+    // Acción al estampar el Sello Moxen
+    async function alConfirmarConSello() {
+      const datos = recolectarRespuestas();
+      const panel = document.getElementById('panelEnvio');
+      panel.classList.add('is-visible');
+
+      // Envío silencioso opcional a /api/respuesta si está desplegado con función serverless
+      try {
+        const r = await fetch('/api/respuesta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+        if (r.ok) {
+          document.getElementById('tituloEstadoEnvio').textContent = '✓ Acta estampada y guardada en la nube';
+        }
+      } catch (_) {}
+    }
+
+    crearSelloMoxen(document.getElementById('btnSello'), alConfirmarConSello);
+
+    document.getElementById('btnEnviarWa').addEventListener('click', () => {
+      const texto = armarTextoWhatsapp(recolectarRespuestas());
+      const qs = new URLSearchParams(window.location.search);
+      const tel = (qs.get('wa') || '').replace(/[^0-9]/g, '');
+      const url = (tel ? `https://wa.me/${tel}` : 'https://wa.me/') + `?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('btnCopiarTexto').addEventListener('click', async () => {
+      const texto = armarTextoWhatsapp(recolectarRespuestas());
+      try {
+        await navigator.clipboard.writeText(texto);
+        const av = document.getElementById('avisoCopia');
+        av.style.display = 'block';
+        setTimeout(() => { av.style.display = 'none'; }, 2800);
+      } catch (_) {}
+    });
+
+    function descargarJsonActual() {
+      const d = recolectarRespuestas();
+      const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `acta-plan-rugby-${d.fecha}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btnDescargarJson').addEventListener('click', descargarJsonActual);
+    document.getElementById('btnExportIcm').addEventListener('click', descargarJsonActual);
+  </script>
+</body>
+</html>
