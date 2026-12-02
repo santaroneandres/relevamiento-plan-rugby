@@ -1611,8 +1611,9 @@
 
     document.getElementById('btnEnviarWa').addEventListener('click', () => {
       const texto = armarTextoWhatsapp(recolectarRespuestas());
+      const DEFAULT_WA_PHONE = '5492342555719';
       const qs = new URLSearchParams(window.location.search);
-      const tel = (qs.get('wa') || '').replace(/[^0-9]/g, '');
+      const tel = (qs.get('wa') || DEFAULT_WA_PHONE).replace(/[^0-9]/g, '');
       const url = (tel ? `https://wa.me/${tel}` : 'https://wa.me/') + `?text=${encodeURIComponent(texto)}`;
       window.open(url, '_blank', 'noopener');
     });
