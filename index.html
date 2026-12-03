@@ -49,11 +49,21 @@
     }
 
     html, body {
-      background: var(--bg);
+      background: #E8EBF0;
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100dvh;
+    }
+
+    @media (min-width: 540px) {
+      body {
+        background-color: #E5E8EE;
+        background-image:
+          radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.8) 0%, transparent 50%),
+          radial-gradient(circle at 80% 100%, rgba(185, 16, 44, 0.05) 0%, transparent 45%);
+        padding: 28px 16px 40px;
+      }
     }
 
     .mono {
@@ -61,7 +71,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Contenedor móvil limpio centrado */
+    /* Contenedor móvil limpio centrado y chasis esculpido en desktop */
     .app-frame {
       max-width: 460px;
       min-height: 100dvh;
@@ -70,6 +80,20 @@
       display: flex;
       flex-direction: column;
       position: relative;
+    }
+
+    @media (min-width: 540px) {
+      .app-frame {
+        min-height: 760px;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        outline: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow:
+          0 28px 60px -15px rgba(15, 23, 42, 0.16),
+          0 8px 20px -6px rgba(15, 23, 42, 0.08),
+          inset 0 1.5px 0 #FFFFFF;
+      }
     }
 
     /* Banner modo revisión (cuando vos abrís el link #r=... que te manda el cliente) */
@@ -127,20 +151,23 @@
     }
 
     .club-mark {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 800;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-      color: rgba(11, 19, 32, 0.72);
-      border: 1.8px solid rgba(11, 19, 32, 0.45);
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(11, 19, 32, 0.12), inset 0 1px 0 #FFFFFF;
+      overflow: hidden;
+      padding: 4px;
+    }
+    .club-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .step-counter-pill {
@@ -438,9 +465,13 @@
     }
 
     .tactile-chip.is-selected {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
+      border-color: rgba(185, 16, 44, 0.35);
+      background: #FFFFFF;
       color: var(--crimson);
+      box-shadow:
+        0 4px 12px -2px rgba(185, 16, 44, 0.14),
+        0 1px 3px rgba(15, 23, 32, 0.06),
+        inset 0 1px 0 #FFFFFF;
     }
     .tactile-chip.is-selected .chip-dot {
       background: var(--crimson);
@@ -711,7 +742,9 @@
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-top-bar">
         <span class="step-counter-pill">1 / 5</span>
-        <span class="club-mark" aria-label="Universitario Rugby">U</span>
+        <span class="club-mark" aria-label="Universitario Rugby">
+          <img src="https://astegiano45-a11y.github.io/plan-rugby/img/escudo.png" alt="Escudo Universitario Rugby" onerror="this.replaceWith(document.createTextNode('U'))" />
+        </span>
       </div>
       <div class="hero-copy">
         <h1 class="hero-display">PRETEMPORADA DEL PLANTEL</h1>
@@ -803,6 +836,11 @@
 
       <div class="pitch-wrap">
         <svg class="pitch-svg" viewBox="0 0 340 250" role="img" aria-label="Cancha de rugby con los 15 puestos">
+          <defs>
+            <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.22"/>
+            </filter>
+          </defs>
           <!-- Postes H superiores -->
           <line x1="160" y1="2" x2="160" y2="18" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="180" y1="2" x2="180" y2="18" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
@@ -1243,7 +1281,7 @@
           const fill = active ? '#B9102C' : '#7D8999';
           const stroke = active ? '#8E0B20' : '#576476';
           g.innerHTML =
-            `<circle cx="${p.x}" cy="${p.y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>` +
+            `<circle cx="${p.x}" cy="${p.y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="1.3" filter="url(#pinShadow)"/>` +
             `<text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">${p.n}</text>`;
 
           g.addEventListener('click', () => {
