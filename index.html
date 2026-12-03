@@ -741,14 +741,14 @@
     <header class="hero-header" id="heroHeader">
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-top-bar">
-        <span class="step-counter-pill">1 / 5</span>
+        <span class="step-counter-pill">1 / 4</span>
         <span class="club-mark" aria-label="Universitario Rugby">
           <img src="https://astegiano45-a11y.github.io/plan-rugby/img/escudo.png" alt="Escudo Universitario Rugby" onerror="this.replaceWith(document.createTextNode('U'))" />
         </span>
       </div>
       <div class="hero-copy">
-        <h1 class="hero-display">PRETEMPORADA DEL PLANTEL</h1>
-        <p class="hero-sub">Ajuste de sistema · Universitario Rugby</p>
+        <h1 class="hero-display">¿CÓMO TE SIRVE MEJOR LA APP?</h1>
+        <p class="hero-sub">Relevamiento práctico · 2 minutos · Universitario Rugby</p>
       </div>
     </header>
 
@@ -765,60 +765,49 @@
     </nav>
 
     <!-- ================================================================
-         PANTALLA 1: PLANTEL Y SEMANA (Controles Táctiles Esculpidos B)
+         PANTALLA 1: DOLOR ACTUAL Y OBJETIVO PRINCIPAL
          ================================================================ -->
     <section class="screen is-active" data-step="0">
       <div class="control-row">
         <div class="row-head">
-          <span class="row-label">Jugadores activos</span>
-          <span class="row-value mono" id="lblSquadSize">45 jugadores</span>
+          <span class="row-label">¿Dónde perdés más tiempo hoy?</span>
         </div>
-        <div class="sculpted-slider" data-slider="squad" data-min="20" data-max="100" data-step="5" data-value="45" role="slider" aria-label="Jugadores activos" tabindex="0">
-          <div class="sculpted-track-inner">
-            <div class="sculpted-fill"></div>
-            <div class="sculpted-thumb"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div class="row-head">
-          <span class="row-label">Duración de pretemporada</span>
-          <span class="row-value mono" id="lblWeeks">8 semanas</span>
-        </div>
-        <div class="sculpted-slider" data-slider="weeks" data-min="4" data-max="12" data-step="1" data-value="8" role="slider" aria-label="Semanas de pretemporada" tabindex="0">
-          <div class="sculpted-track-inner">
-            <div class="sculpted-fill"></div>
-            <div class="sculpted-thumb"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div class="row-head">
-          <span class="row-label">Divisiones incluidas</span>
-        </div>
-        <div class="chip-cloud" data-multi="divisions">
-          <button type="button" class="tactile-chip is-selected" data-val="Plantel Superior">
-            <span class="chip-dot"></span>Plantel Superior
+        <div class="chip-cloud" data-multi="painPoints">
+          <button type="button" class="tactile-chip is-selected" data-val="Armar rutinas en Excel / PDF">
+            <span class="chip-dot"></span>Armar rutinas en Excel / PDF
           </button>
-          <button type="button" class="tactile-chip" data-val="Juveniles M17 / M19">
-            <span class="chip-dot"></span>Juveniles M17 / M19
+          <button type="button" class="tactile-chip" data-val="Pasar info por grupos de WhatsApp">
+            <span class="chip-dot"></span>Pasar info por WhatsApp
           </button>
-          <button type="button" class="tactile-chip" data-val="Femenino / Seven">
-            <span class="chip-dot"></span>Femenino / Seven
+          <button type="button" class="tactile-chip" data-val="Saber quién entrenó o está tocado">
+            <span class="chip-dot"></span>Saber quién entrenó o está tocado
+          </button>
+          <button type="button" class="tactile-chip" data-val="Controlar cargas sin planillas eternas">
+            <span class="chip-dot"></span>Controlar cargas sin planillas
+          </button>
+          <button type="button" class="tactile-chip" data-val="Ordenar tests de pretemporada">
+            <span class="chip-dot"></span>Ordenar tests de pretemporada
           </button>
         </div>
       </div>
 
       <div class="control-row no-border">
         <div class="row-head">
-          <span class="row-label">Frecuencia semanal base</span>
+          <span class="row-label">Si la app resolviera UNA cosa este mes, ¿cuál sería?</span>
         </div>
-        <div class="segmented cols-3" data-seg="weeklyFreq">
-          <button type="button" class="seg-btn" data-val="2 Gym + 3 Campo">2 Gym · 3 Campo</button>
-          <button type="button" class="seg-btn is-active" data-val="3 Gym + 2 Campo">3 Gym · 2 Campo</button>
-          <button type="button" class="seg-btn" data-val="3 Gym + 3 Campo">3 Gym · 3 Campo</button>
+        <div class="clean-choices" data-choice="topGoal">
+          <button type="button" class="clean-choice is-selected" data-val="Que cada jugador vea su rutina sin preguntar">
+            <span class="choice-title">Que cada jugador vea su rutina sin preguntar</span>
+            <span class="choice-sub">Menos mensajes sueltos y cada uno sabe qué hacer.</span>
+          </button>
+          <button type="button" class="clean-choice" data-val="Tener el control del plantel en un vistazo">
+            <span class="choice-title">Tener el control del plantel en un vistazo</span>
+            <span class="choice-sub">Ver quién viene, quién está apto y cómo respondió.</span>
+          </button>
+          <button type="button" class="clean-choice" data-val="Registrar tests y evolución rápido">
+            <span class="choice-title">Registrar tests y evolución rápido</span>
+            <span class="choice-sub">Cargar marcas en cancha sin pasar todo después a mano.</span>
+          </button>
         </div>
       </div>
 
@@ -828,75 +817,48 @@
     </section>
 
     <!-- ================================================================
-         PANTALLA 2: LA CANCHA LIMPIA CON POSTES H (Propuesta A exacta)
+         PANTALLA 2: QUIÉN LA USA Y EN QUÉ MOMENTO
          ================================================================ -->
     <section class="screen" data-step="1">
-      <h2 class="screen-title">Personalizá el plan por puesto</h2>
-      <p class="screen-lead">Tocá un bloque en la cancha para definir cómo entrena cada grupo.</p>
+      <h2 class="screen-title">¿Quién la usa y cuándo?</h2>
+      <p class="screen-lead">Esto define si es una herramienta interna del staff o si también la abre el jugador.</p>
 
-      <div class="pitch-wrap">
-        <svg class="pitch-svg" viewBox="0 0 340 250" role="img" aria-label="Cancha de rugby con los 15 puestos">
-          <defs>
-            <filter id="pinShadow" x="-30%" y="-30%" width="160%" height="170%">
-              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.22"/>
-            </filter>
-          </defs>
-          <!-- Postes H superiores -->
-          <line x1="160" y1="2" x2="160" y2="18" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="180" y1="2" x2="180" y2="18" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="160" y1="10" x2="180" y2="10" stroke="#9AA3B0" stroke-width="1.5"/>
-
-          <!-- Perímetro de cancha -->
-          <rect x="20" y="18" width="300" height="214" fill="#FAFAFA" stroke="#C5CBD4" stroke-width="1.25"/>
-
-          <!-- Líneas reglamentarias horizontales -->
-          <line x1="20" y1="36" x2="320" y2="36" stroke="#D5DAE2" stroke-width="1"/>
-          <line x1="20" y1="74" x2="320" y2="74" stroke="#D5DAE2" stroke-width="1"/>
-          <line x1="256" y1="36" x2="256" y2="45" stroke="#C5CBD4" stroke-width="1"/>
-          <text x="256" y="55" text-anchor="middle" fill="#8C96A4" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="500">22m</text>
-
-          <line x1="20" y1="104" x2="320" y2="104" stroke="#CFD5DE" stroke-width="1" stroke-dasharray="3.5 3.5"/>
-          <line x1="20" y1="125" x2="320" y2="125" stroke="#C5CBD4" stroke-width="1.2"/>
-          <line x1="20" y1="146" x2="320" y2="146" stroke="#CFD5DE" stroke-width="1" stroke-dasharray="3.5 3.5"/>
-          <line x1="20" y1="184" x2="320" y2="184" stroke="#D5DAE2" stroke-width="1"/>
-
-          <!-- Marcas inferiores -->
-          <line x1="84" y1="220" x2="84" y2="232" stroke="#C5CBD4" stroke-width="1"/>
-          <line x1="256" y1="220" x2="256" y2="232" stroke="#C5CBD4" stroke-width="1"/>
-
-          <!-- Postes H inferiores -->
-          <line x1="160" y1="232" x2="160" y2="248" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="180" y1="232" x2="180" y2="248" stroke="#9AA3B0" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="160" y1="240" x2="180" y2="240" stroke="#9AA3B0" stroke-width="1.5"/>
-
-          <g id="pitchPins"></g>
-        </svg>
-
-        <div class="segmented cols-3" id="segPosMode" style="margin-top: 16px;">
-          <button type="button" class="seg-btn" data-mode="2" data-label="2 Grupos (Forwards vs Backs)">2 Grupos</button>
-          <button type="button" class="seg-btn" data-mode="3" data-label="3 Grupos (Cinco Grandes · Híbridos · Velocistas)">3 Grupos</button>
-          <button type="button" class="seg-btn is-active" data-mode="5" data-label="5 Puestos específicos (1ª, 2ª, 3ª, Medios, Backs)">5 Puestos</button>
+      <div class="control-row" style="padding-top: 4px;">
+        <div class="row-head">
+          <span class="row-label">¿Quién entra a la app?</span>
         </div>
-
-        <p class="pitch-caption" id="pitchCaption">
-          <span class="pitch-dot"></span>
-          <span><strong>Primera Línea</strong> · Fuerza axial + Cuello + Pasadas cortas</span>
-        </p>
+        <div class="clean-choices" data-choice="usersMode">
+          <button type="button" class="clean-choice is-selected" data-val="Solo el PF / Staff">
+            <span class="choice-title">Solo el PF / Staff</span>
+            <span class="choice-sub">Cargás y consultás vos; al jugador le mandás lo justo.</span>
+          </button>
+          <button type="button" class="clean-choice" data-val="PF + Jugadores">
+            <span class="choice-title">PF + Jugadores</span>
+            <span class="choice-sub">Vos armás el plan y cada jugador abre su rutina o carga su estado.</span>
+          </button>
+          <button type="button" class="clean-choice" data-val="Todo el cuerpo técnico">
+            <span class="choice-title">Todo el cuerpo técnico</span>
+            <span class="choice-sub">PF, entrenadores y kinesio comparten la misma vista.</span>
+          </button>
+        </div>
       </div>
 
-      <div class="control-row no-border" style="padding-top: 12px;">
+      <div class="control-row no-border">
         <div class="row-head">
-          <span class="row-label" style="font-size: 15px;">Qué adapta la app automáticamente</span>
+          <span class="row-label">¿Dónde se usaría más?</span>
         </div>
-        <div class="chip-cloud" data-multi="posAdaptations">
-          <button type="button" class="tactile-chip is-selected" data-val="Prevención (Cuello / Hombro / Isquios)">
-            <span class="chip-dot"></span>Prevención por puesto
+        <div class="chip-cloud" data-multi="contextUse">
+          <button type="button" class="tactile-chip is-selected" data-val="En el campo (celular)">
+            <span class="chip-dot"></span>En el campo (celular)
           </button>
-          <button type="button" class="tactile-chip is-selected" data-val="Metros y tiempos de pasadas">
-            <span class="chip-dot"></span>Metros de pasadas
+          <button type="button" class="tactile-chip" data-val="En el gimnasio">
+            <span class="chip-dot"></span>En el gimnasio
           </button>
-          <button type="button" class="tactile-chip is-selected" data-val="Variantes y cargas en Gimnasio">
-            <span class="chip-dot"></span>Variantes de gimnasio
+          <button type="button" class="tactile-chip" data-val="En casa / oficina planificando">
+            <span class="chip-dot"></span>En casa / oficina planificando
+          </button>
+          <button type="button" class="tactile-chip" data-val="Post-entrenamiento">
+            <span class="chip-dot"></span>Post-entrenamiento
           </button>
         </div>
       </div>
@@ -907,58 +869,52 @@
     </section>
 
     <!-- ================================================================
-         PANTALLA 3: WELLNESS Y CARGA SEMANAL (Propuesta B exacta)
+         PANTALLA 3: QUÉ SIRVE DE VERDAD Y QUÉ SOBRA
          ================================================================ -->
     <section class="screen" data-step="2">
-      <h2 class="screen-title">Wellness y Carga Semanal</h2>
-      <p class="screen-lead">Deslizá los controles para probar cómo responde el sistema ante la fatiga del jugador.</p>
+      <h2 class="screen-title">¿Qué sirve y qué sobra?</h2>
+      <p class="screen-lead">Marcá lo que usarías todas las semanas. Lo demás lo sacamos para no estorbar.</p>
 
-      <div class="status-pill" id="uarPill">
-        <span class="status-pill-dot" id="uarDot"></span>
-        <span id="uarText">Ajuste automático UAR · -1 serie</span>
-      </div>
-
-      <div class="control-row">
+      <div class="control-row" style="padding-top: 4px;">
         <div class="row-head">
-          <span class="row-label">Sueño</span>
-          <span class="row-value mono" id="lblSleep">8.0 hs</span>
+          <span class="row-label">Imprescindible tener</span>
         </div>
-        <div class="sculpted-slider" data-slider="sleep" data-min="4" data-max="10" data-step="0.5" data-value="8" role="slider" aria-label="Horas de sueño" tabindex="0">
-          <div class="sculpted-track-inner">
-            <div class="sculpted-fill"></div>
-            <div class="sculpted-thumb"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="control-row">
-        <div class="row-head">
-          <span class="row-label">Fatiga muscular</span>
-          <span class="row-value mono" id="lblFatigue">6 / 10</span>
-        </div>
-        <div class="capsule-ten-well" id="fatigueCapsules" role="group" aria-label="Nivel de fatiga muscular del 1 al 10"></div>
-      </div>
-
-      <div class="control-row">
-        <div class="row-head">
-          <span class="row-label">Esfuerzo percibido (sRPE)</span>
-          <span class="row-value mono" id="lblSrpe">7.5</span>
-        </div>
-        <div class="sculpted-slider" data-slider="srpe" data-min="1" data-max="10" data-step="0.5" data-value="7.5" role="slider" aria-label="Esfuerzo percibido sRPE" tabindex="0">
-          <div class="sculpted-track-inner">
-            <div class="sculpted-fill"></div>
-            <div class="sculpted-thumb"></div>
-          </div>
+        <div class="chip-cloud" data-multi="mustHave">
+          <button type="button" class="tactile-chip is-selected" data-val="Rutinas por puesto / grupo">
+            <span class="chip-dot"></span>Rutinas por puesto / grupo
+          </button>
+          <button type="button" class="tactile-chip" data-val="Asistencia y estado (apto / tocado)">
+            <span class="chip-dot"></span>Asistencia y estado (apto / tocado)
+          </button>
+          <button type="button" class="tactile-chip" data-val="Carga rápida de tests">
+            <span class="chip-dot"></span>Carga rápida de tests
+          </button>
+          <button type="button" class="tactile-chip" data-val="Semáforo simple de fatiga">
+            <span class="chip-dot"></span>Semáforo simple de fatiga
+          </button>
+          <button type="button" class="tactile-chip" data-val="Calendario semanal gym y campo">
+            <span class="chip-dot"></span>Calendario semanal gym y campo
+          </button>
         </div>
       </div>
 
       <div class="control-row no-border">
         <div class="row-head">
-          <span class="row-label" style="font-size: 15px;">Cuando un jugador llega cargado</span>
+          <span class="row-label">¿Qué te resulta pesado o innecesario?</span>
         </div>
-        <div class="segmented cols-2" data-seg="wellnessRule">
-          <button type="button" class="seg-btn is-active" data-val="Recorte automático UAR (-1 serie) + Alerta PF">Ajustar + Avisar PF</button>
-          <button type="button" class="seg-btn" data-val="Solo alertar en el tablero del PF">Solo avisar al PF</button>
+        <div class="chip-cloud" data-multi="removeStuff">
+          <button type="button" class="tactile-chip" data-val="Encuestas diarias al jugador">
+            <span class="chip-dot"></span>Encuestas diarias al jugador
+          </button>
+          <button type="button" class="tactile-chip" data-val="Gráficos complejos o muchos números">
+            <span class="chip-dot"></span>Gráficos complejos o muchos números
+          </button>
+          <button type="button" class="tactile-chip" data-val="Cargar pesos ejercicio por ejercicio">
+            <span class="chip-dot"></span>Cargar pesos ejercicio por ejercicio
+          </button>
+          <button type="button" class="tactile-chip" data-val="Notificaciones constantes">
+            <span class="chip-dot"></span>Notificaciones constantes
+          </button>
         </div>
       </div>
 
@@ -968,84 +924,31 @@
     </section>
 
     <!-- ================================================================
-         PANTALLA 4: TESTS DE CAMPO Y SEGUIMIENTO PF
+         PANTALLA 4: PRACTICIDAD Y ENVÍO EN 1 TOQUE
          ================================================================ -->
     <section class="screen" data-step="3">
-      <h2 class="screen-title">Tests y seguimiento del plantel</h2>
-      <p class="screen-lead">Elegí con qué evaluaciones calculamos los ritmos y dónde querés mirar a cada jugador.</p>
+      <h2 class="screen-title">Último paso: practicidad</h2>
+      <p class="screen-lead">Contanos cuánto tiempo real podés dedicarle y envianos tus respuestas.</p>
 
-      <div class="control-row">
+      <div class="control-row" style="padding-top: 4px;">
         <div class="row-head">
-          <span class="row-label">Evaluaciones de pretemporada</span>
+          <span class="row-label">Tiempo real para cargar datos</span>
         </div>
-        <div class="chip-cloud" data-multi="fieldTests">
-          <button type="button" class="tactile-chip is-selected" data-val="Test Bronco (1200 m)">
-            <span class="chip-dot"></span>Test Bronco (1200 m)
-          </button>
-          <button type="button" class="tactile-chip is-selected" data-val="Pasadas 200 m">
-            <span class="chip-dot"></span>Pasadas 200 m
-          </button>
-          <button type="button" class="tactile-chip" data-val="Yo-Yo / 30-15 IFT">
-            <span class="chip-dot"></span>Yo-Yo / 30-15 IFT
-          </button>
-          <button type="button" class="tactile-chip" data-val="Test 1000 m / 1500 m (VAM)">
-            <span class="chip-dot"></span>1000 m VAM
-          </button>
-          <button type="button" class="tactile-chip is-selected" data-val="1RM estimado en básicos">
-            <span class="chip-dot"></span>1RM en Gimnasio
-          </button>
+        <div class="segmented cols-3" data-seg="timeBudget">
+          <button type="button" class="seg-btn is-active" data-val="Menos de 2 min/día">Menos de 2 min</button>
+          <button type="button" class="seg-btn" data-val="5 min al día">5 min al día</button>
+          <button type="button" class="seg-btn" data-val="1 vez por semana">1 vez / semana</button>
         </div>
       </div>
 
-      <div class="control-row no-border">
-        <div class="row-head" style="margin-bottom: 4px;">
-          <span class="row-label">Cómo querés ver los datos como PF</span>
-        </div>
-        <div class="clean-choice-list" id="trackingChoices">
-          <button type="button" class="clean-choice is-selected" data-val="Panel Web del PF en vivo (jugadores con PIN offline/online)">
-            <span class="radio-ring"></span>
-            <span>
-              <span class="choice-title">Panel Web del PF en vivo</span>
-              <span class="choice-desc">Cada jugador entra con PIN de 4 dígitos. Ves el semáforo diario, asistencia y cargas de todos en tiempo real.</span>
-            </span>
-          </button>
-          <button type="button" class="clean-choice" data-val="Sincronización automática a Google Sheets del Club">
-            <span class="radio-ring"></span>
-            <span>
-              <span class="choice-title">Planilla Google Sheets del Club</span>
-              <span class="choice-desc">Cada Wellness y sesión completada impacta sola en una hoja compartida del cuerpo técnico.</span>
-            </span>
-          </button>
-          <button type="button" class="clean-choice" data-val="Reporte individual por WhatsApp al cerrar sesión">
-            <span class="radio-ring"></span>
-            <span>
-              <span class="choice-title">Reporte directo por WhatsApp</span>
-              <span class="choice-desc">Sin base central: el jugador toca un botón al terminar y envía su resumen del día.</span>
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <div class="cta-spacer">
-        <button type="button" class="btn-continue" data-next>Continuar</button>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         PANTALLA 5: CIERRE LIMPIO Y ENVÍO EN 1 TOQUE (Propuesta B CTA)
-         ================================================================ -->
-    <section class="screen" data-step="4">
-      <h2 class="screen-title">Listo para enviar</h2>
-      <p class="screen-lead">Revisá tu configuración y enviala en un toque por WhatsApp.</p>
-
-      <div class="control-row" style="padding-top: 2px;">
+      <div class="control-row" style="padding-top: 12px;">
         <label class="row-label" for="inpContact" style="display:block;font-size:14.5px;margin-bottom:8px;">Tu nombre y rol en el club</label>
         <input type="text" id="inpContact" class="well-input" placeholder="Ej: Martín · PF Plantel Superior" />
       </div>
 
-      <div class="control-row no-border" style="padding-top: 14px; padding-bottom: 10px;">
-        <label class="row-label" for="inpNotes" style="display:block;font-size:14.5px;margin-bottom:8px;">Fecha de inicio o algún detalle del club (opcional)</label>
-        <input type="text" id="inpNotes" class="well-input" placeholder="Ej: 15 de Enero · gimnasio cubierto" />
+      <div class="control-row no-border" style="padding-top: 12px; padding-bottom: 10px;">
+        <label class="row-label" for="inpNotes" style="display:block;font-size:14.5px;margin-bottom:8px;">¿Qué te resulta más confuso hoy de la app actual? (opcional)</label>
+        <input type="text" id="inpNotes" class="well-input" placeholder="Ej: tiene demasiadas pantallas o no sé por dónde empezar" />
       </div>
 
       <div class="summary-list" id="summaryList"></div>
@@ -1056,7 +959,7 @@
             <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
             <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
           </svg>
-          <span>Enviar definición</span>
+          <span>Enviar respuestas por WhatsApp</span>
         </button>
 
         <div class="sub-actions">
@@ -1066,46 +969,45 @@
         <p class="toast-inline" id="toastInline">Copiado al portapapeles</p>
       </div>
     </section>
+
   </main>
 
   <script>
     (function () {
       const DEFAULT_WA_PHONE = '5492342555719';
-      const STORAGE_KEY = 'plan_rugby_clean_v2';
+      const STORAGE_KEY = 'plan_rugby_uso_v3';
+      const TOTAL_STEPS = 4;
 
       const state = {
         step: 0,
-        squadSize: 45,
-        weeks: 8,
-        divisions: ['Plantel Superior'],
-        weeklyFreq: '3 Gym + 2 Campo',
-        posMode: 5,
-        posLabel: '5 Puestos específicos (1ª, 2ª, 3ª, Medios, Backs)',
-        selectedGroupIdx: 0,
-        posAdaptations: ['Prevención (Cuello / Hombro / Isquios)', 'Metros y tiempos de pasadas', 'Variantes y cargas en Gimnasio'],
-        sleep: 8.0,
-        fatigue: 6,
-        srpe: 7.5,
-        wellnessRule: 'Recorte automático UAR (-1 serie) + Alerta PF',
-        fieldTests: ['Test Bronco (1200 m)', 'Pasadas 200 m', '1RM estimado en básicos'],
-        trackingMode: 'Panel Web del PF en vivo (jugadores con PIN offline/online)',
+        painPoints: ['Armar rutinas en Excel / PDF'],
+        topGoal: 'Que cada jugador vea su rutina sin preguntar',
+        usersMode: 'Solo el PF / Staff',
+        contextUse: ['En el campo (celular)'],
+        mustHave: ['Rutinas por puesto / grupo'],
+        removeStuff: [],
+        timeBudget: 'Menos de 2 min/día',
         contact: '',
         notes: ''
       };
 
-      /* ── 1. Navegación entre pantallas ── */
       const screens = Array.from(document.querySelectorAll('.screen'));
       const heroHeader = document.getElementById('heroHeader');
       const topNav = document.getElementById('topNav');
       const progressFill = document.getElementById('progressFill');
 
-      function goToStep(n) {
-        state.step = Math.max(0, Math.min(4, n));
+      function goToStep(step) {
+        state.step = Math.max(0, Math.min(TOTAL_STEPS - 1, step));
         screens.forEach((s, i) => s.classList.toggle('is-active', i === state.step));
-        heroHeader.style.display = state.step === 0 ? 'block' : 'none';
-        topNav.classList.toggle('is-visible', state.step > 0);
-        progressFill.style.width = `${((state.step + 1) / 5) * 100}%`;
-        if (state.step === 4) renderSummary();
+
+        const isFirst = state.step === 0;
+        heroHeader.classList.toggle('is-hidden', !isFirst);
+        topNav.classList.toggle('is-visible', !isFirst);
+
+        const pct = ((state.step + 1) / TOTAL_STEPS) * 100;
+        progressFill.style.width = `${pct}%`;
+
+        if (state.step === TOTAL_STEPS - 1) renderSummary();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -1114,202 +1016,7 @@
       });
       document.getElementById('btnBack').addEventListener('click', () => goToStep(state.step - 1));
 
-      /* ── 2. Rieles Táctiles Esculpidos (Propuesta B) ── */
-      function initSculptedSliders() {
-        document.querySelectorAll('.sculpted-slider').forEach((el) => {
-          const name = el.dataset.slider;
-          const min = parseFloat(el.dataset.min);
-          const max = parseFloat(el.dataset.max);
-          const step = parseFloat(el.dataset.step);
-          const fill = el.querySelector('.sculpted-fill');
-          const thumb = el.querySelector('.sculpted-thumb');
-
-          function paint(val) {
-            const clamped = Math.max(min, Math.min(max, val));
-            const snapped = Math.round((clamped - min) / step) * step + min;
-            const pct = ((snapped - min) / (max - min)) * 100;
-            fill.style.width = `${pct}%`;
-            thumb.style.left = `${pct}%`;
-            el.dataset.value = String(snapped);
-
-            if (name === 'squad') {
-              state.squadSize = snapped;
-              document.getElementById('lblSquadSize').textContent = `${snapped} jugadores`;
-            } else if (name === 'weeks') {
-              state.weeks = snapped;
-              document.getElementById('lblWeeks').textContent = `${snapped} semanas`;
-            } else if (name === 'sleep') {
-              state.sleep = snapped;
-              document.getElementById('lblSleep').textContent = `${snapped.toFixed(1)} hs`;
-              updateUarStatus();
-            } else if (name === 'srpe') {
-              state.srpe = snapped;
-              document.getElementById('lblSrpe').textContent = snapped.toFixed(1);
-              updateUarStatus();
-            }
-            persist();
-          }
-
-          function updateFromPointer(clientX) {
-            const rect = el.querySelector('.sculpted-track-inner').getBoundingClientRect();
-            const ratio = (clientX - rect.left) / rect.width;
-            paint(min + ratio * (max - min));
-          }
-
-          let dragging = false;
-          el.addEventListener('pointerdown', (e) => {
-            dragging = true;
-            el.setPointerCapture(e.pointerId);
-            updateFromPointer(e.clientX);
-          });
-          el.addEventListener('pointermove', (e) => {
-            if (dragging) updateFromPointer(e.clientX);
-          });
-          el.addEventListener('pointerup', () => { dragging = false; });
-          el.addEventListener('keydown', (e) => {
-            const cur = parseFloat(el.dataset.value);
-            if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); paint(cur + step); }
-            if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); paint(cur - step); }
-          });
-
-          const initial = name === 'squad' ? state.squadSize : (name === 'weeks' ? state.weeks : (name === 'sleep' ? state.sleep : state.srpe));
-          paint(initial);
-        });
-      }
-
-      /* ── 3. Riel de 10 Cápsulas de Fatiga Muscular (Propuesta B) ── */
-      const capContainer = document.getElementById('fatigueCapsules');
-      function renderFatigueCapsules() {
-        capContainer.innerHTML = '';
-        for (let i = 1; i <= 10; i++) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'cap-dot' + (i <= state.fatigue ? ' is-on' : '');
-          b.setAttribute('aria-label', `Fatiga ${i} de 10`);
-          b.addEventListener('click', () => {
-            state.fatigue = i;
-            document.getElementById('lblFatigue').textContent = `${i} / 10`;
-            renderFatigueCapsules();
-            updateUarStatus();
-            persist();
-          });
-          capContainer.appendChild(b);
-        }
-        document.getElementById('lblFatigue').textContent = `${state.fatigue} / 10`;
-      }
-
-      function updateUarStatus() {
-        const pill = document.getElementById('uarPill');
-        const dot = document.getElementById('uarDot');
-        const txt = document.getElementById('uarText');
-
-        if (state.fatigue >= 8 || state.sleep <= 5.5) {
-          pill.style.borderColor = 'rgba(185, 16, 44, 0.55)';
-          pill.style.background = 'rgba(185, 16, 44, 0.09)';
-          pill.style.color = '#880D20';
-          dot.style.background = '#B9102C';
-          txt.textContent = 'Alerta al PF · Pasar a sesión regenerativa';
-        } else if (state.fatigue >= 6 || state.sleep < 7 || state.srpe >= 7.5) {
-          pill.style.borderColor = 'rgba(185, 16, 44, 0.42)';
-          pill.style.background = 'rgba(185, 16, 44, 0.06)';
-          pill.style.color = '#880D20';
-          dot.style.background = '#B9102C';
-          txt.textContent = 'Ajuste automático UAR · -1 serie';
-        } else {
-          pill.style.borderColor = 'rgba(21, 127, 75, 0.40)';
-          pill.style.background = 'rgba(21, 127, 75, 0.07)';
-          pill.style.color = '#12633B';
-          dot.style.background = '#157F4B';
-          txt.textContent = 'Jugador óptimo · 100% del plan del día';
-        }
-      }
-
-      /* ── 4. La Cancha Limpia de los 15 Puestos (Propuesta A exacta) ── */
-      const PINS_15 = [
-        { n: 1,  x: 120, y: 36, g5: 0, g3: 0, g2: 0 },
-        { n: 2,  x: 170, y: 36, g5: 0, g3: 0, g2: 0 },
-        { n: 3,  x: 220, y: 36, g5: 0, g3: 0, g2: 0 },
-        { n: 4,  x: 142, y: 69, g5: 1, g3: 0, g2: 0 },
-        { n: 5,  x: 198, y: 69, g5: 1, g3: 0, g2: 0 },
-        { n: 6,  x: 118, y: 104, g5: 2, g3: 1, g2: 0 },
-        { n: 7,  x: 170, y: 104, g5: 2, g3: 1, g2: 0 },
-        { n: 8,  x: 222, y: 104, g5: 2, g3: 1, g2: 0 },
-        { n: 9,  x: 142, y: 142, g5: 3, g3: 1, g2: 1 },
-        { n: 10, x: 198, y: 142, g5: 3, g3: 1, g2: 1 },
-        { n: 11, x: 66,  y: 184, g5: 4, g3: 2, g2: 1 },
-        { n: 12, x: 120, y: 184, g5: 4, g3: 2, g2: 1 },
-        { n: 13, x: 220, y: 184, g5: 4, g3: 2, g2: 1 },
-        { n: 14, x: 274, y: 184, g5: 4, g3: 2, g2: 1 },
-        { n: 15, x: 170, y: 215, g5: 4, g3: 2, g2: 1 }
-      ];
-
-      const GROUP_DESCRIPTIONS = {
-        5: [
-          ['Primera Línea', 'Fuerza axial + Cuello + Pasadas cortas'],
-          ['Segunda Línea', 'Bisagra pesada + Salto lineout + Intermitentes 105% VAM'],
-          ['Tercera Línea', 'Potencia balística + Coraza de hombros + Motor RSA'],
-          ['Medios (9 y 10)', 'Potencia reactiva + Cambios de dirección + 115% VAM'],
-          ['Tres Cuartos y Fondo', 'Velocidad máxima >90% + Isquiotibiales excéntricos']
-        ],
-        3: [
-          ['Cinco Grandes (1–5)', 'Fuerza máxima estructural + Cuello/Scrum + Bloques cortos'],
-          ['Híbridos (6–10)', 'Motor aeróbico alto + Repetición de esfuerzos y contacto'],
-          ['Velocistas (11–15)', 'Sprints de alta velocidad + Prevención de isquiotibiales']
-        ],
-        2: [
-          ['Forwards (1–8)', 'Fuerza pesada, tracción/empuje, cuello y densidad de contacto'],
-          ['Backs (9–15)', 'Potencia reactiva, velocidad máxima y metros de alta intensidad']
-        ]
-      };
-
-      const gPins = document.getElementById('pitchPins');
-      const pitchCaption = document.getElementById('pitchCaption');
-
-      function groupOfPin(p) {
-        return state.posMode === 5 ? p.g5 : (state.posMode === 3 ? p.g3 : p.g2);
-      }
-
-      function renderPitch() {
-        gPins.innerHTML = '';
-        const ns = 'http://www.w3.org/2000/svg';
-        PINS_15.forEach((p) => {
-          const gIdx = groupOfPin(p);
-          const active = gIdx === state.selectedGroupIdx;
-          const g = document.createElementNS(ns, 'g');
-          g.setAttribute('class', 'pin-group');
-
-          const fill = active ? '#B9102C' : '#7D8999';
-          const stroke = active ? '#8E0B20' : '#576476';
-          g.innerHTML =
-            `<circle cx="${p.x}" cy="${p.y}" r="16" fill="${fill}" stroke="${stroke}" stroke-width="1.3" filter="url(#pinShadow)"/>` +
-            `<text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">${p.n}</text>`;
-
-          g.addEventListener('click', () => {
-            state.selectedGroupIdx = gIdx;
-            renderPitch();
-          });
-          gPins.appendChild(g);
-        });
-
-        const list = GROUP_DESCRIPTIONS[state.posMode];
-        const safeIdx = Math.min(state.selectedGroupIdx, list.length - 1);
-        const [title, desc] = list[safeIdx];
-        pitchCaption.innerHTML = `<span class="pitch-dot"></span><span><strong>${title}</strong> · ${desc}</span>`;
-      }
-
-      document.querySelectorAll('#segPosMode .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#segPosMode .seg-btn').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          state.posMode = parseInt(btn.dataset.mode, 10);
-          state.posLabel = btn.dataset.label;
-          state.selectedGroupIdx = 0;
-          renderPitch();
-          persist();
-        });
-      });
-
-      /* ── 5. Chips multi-selección, Segmentados y Opciones Limpias ── */
+      /* Chips multi-selección */
       document.querySelectorAll('[data-multi]').forEach((cloud) => {
         const key = cloud.dataset.multi;
         cloud.querySelectorAll('.tactile-chip').forEach((chip) => {
@@ -1321,6 +1028,20 @@
         });
       });
 
+      /* Opciones únicas (clean-choice) */
+      document.querySelectorAll('[data-choice]').forEach((group) => {
+        const key = group.dataset.choice;
+        group.querySelectorAll('.clean-choice').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('.clean-choice').forEach((b) => b.classList.remove('is-selected'));
+            btn.classList.add('is-selected');
+            state[key] = btn.dataset.val;
+            persist();
+          });
+        });
+      });
+
+      /* Segmentados */
       document.querySelectorAll('[data-seg]').forEach((seg) => {
         const key = seg.dataset.seg;
         seg.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -1333,82 +1054,68 @@
         });
       });
 
-      document.querySelectorAll('#trackingChoices .clean-choice').forEach((choice) => {
-        choice.addEventListener('click', () => {
-          document.querySelectorAll('#trackingChoices .clean-choice').forEach((c) => c.classList.remove('is-selected'));
-          choice.classList.add('is-selected');
-          state.trackingMode = choice.dataset.val;
-          persist();
-        });
-      });
-
       document.getElementById('inpContact').addEventListener('input', (e) => {
-        state.contact = e.target.value.trim();
+        state.contact = e.target.value;
         persist();
       });
       document.getElementById('inpNotes').addEventListener('input', (e) => {
-        state.notes = e.target.value.trim();
+        state.notes = e.target.value;
         persist();
       });
 
-      /* ── 6. Resumen, Link Espejo #r=... y Envío WhatsApp directo ── */
+      function renderSummary() {
+        const list = document.getElementById('summaryList');
+        const rows = [
+          ['Objetivo #1', state.topGoal],
+          ['Quién la usa', state.usersMode],
+          ['Dónde', (state.contextUse || []).join(', ') || 'Sin definir'],
+          ['Imprescindible', (state.mustHave || []).join(', ') || 'Sin definir'],
+          ['Qué sobra', (state.removeStuff || []).join(', ') || 'Nada marcado'],
+          ['Tiempo de carga', state.timeBudget]
+        ];
+        list.innerHTML = rows.map(([k, v]) => `
+          <div class="summary-item">
+            <span class="summary-k">${k}</span>
+            <span class="summary-v">${v}</span>
+          </div>
+        `).join('');
+      }
+
       function buildPayload() {
         return {
-          proyecto: 'plan-rugby-pretemporada',
           cliente: 'universitario-rugby',
+          proyecto: 'plan-rugby-pretemporada',
+          tipo_relevamiento: 'mejor-uso-app-v3',
           fecha: new Date().toISOString().slice(0, 10),
-          contacto: state.contact || 'Staff Universitario Rugby',
-          jugadores: `${state.squadSize} jugadores`,
-          divisiones: state.divisions,
-          pretemporada: `${state.weeks} semanas (${state.weeklyFreq})`,
-          esquema_puestos: state.posLabel,
-          adaptaciones_puesto: state.posAdaptations,
-          regla_wellness: state.wellnessRule,
-          tests_evaluacion: state.fieldTests,
-          seguimiento_pf: state.trackingMode,
-          notas: state.notes || 'Sin notas adicionales'
+          contacto: state.contact.trim() || 'Sin especificar',
+          dolores_actuales: state.painPoints,
+          objetivo_principal: state.topGoal,
+          quien_la_usa: state.usersMode,
+          contexto_uso: state.contextUse,
+          funciones_imprescindibles: state.mustHave,
+          funciones_que_sobran: state.removeStuff,
+          tiempo_carga_diario: state.timeBudget,
+          notas_confuso_actual: state.notes.trim() || 'Sin notas'
         };
-      }
-
-      function encodeMirrorUrl(payload) {
-        try {
-          const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-          return `${window.location.origin}${window.location.pathname}#r=${b64}`;
-        } catch (_) {
-          return window.location.href;
-        }
-      }
-
-      function renderSummary() {
-        const p = buildPayload();
-        const rows = [
-          ['Plantel', `${p.jugadores} · ${(p.divisiones || []).join(', ') || 'General'}`],
-          ['Pretemporada', p.pretemporada],
-          ['Puestos', p.esquema_puestos],
-          ['Wellness y sRPE', p.regla_wellness],
-          ['Evaluaciones', (p.tests_evaluacion || []).join(', ') || 'A definir'],
-          ['Seguimiento PF', p.seguimiento_pf]
-        ];
-        document.getElementById('summaryList').innerHTML = rows
-          .map(([k, v]) => `<div class="sum-row"><span>${k}</span><b>${v}</b></div>`)
-          .join('');
       }
 
       function buildWhatsappMessage() {
         const p = buildPayload();
-        const mirror = encodeMirrorUrl(p);
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(p))));
+        const base = window.location.href.split('#')[0];
+        const mirror = `${base}#r=${encoded}`;
         return [
-          '*DEFINICIÓN PLAN RUGBY · PRETEMPORADA*',
+          '*RELEVAMIENTO DE USO · PLAN RUGBY*',
           `Responsable: ${p.contacto}`,
           '',
-          `• Plantel: ${p.jugadores} (${(p.divisiones || []).join(', ')})`,
-          `• Estructura: ${p.pretemporada}`,
-          `• Puestos: ${p.esquema_puestos}`,
-          `• Qué adapta: ${(p.adaptaciones_puesto || []).join(', ')}`,
-          `• Wellness / sRPE: ${p.regla_wellness}`,
-          `• Evaluaciones: ${(p.tests_evaluacion || []).join(', ')}`,
-          `• Seguimiento PF: ${p.seguimiento_pf}`,
-          `• Inicio / Notas: ${p.notas}`,
+          `• Dolores hoy: ${(p.dolores_actuales || []).join(', ') || '-'}`,
+          `• Objetivo #1: ${p.objetivo_principal}`,
+          `• Quién la usa: ${p.quien_la_usa}`,
+          `• Dónde: ${(p.contexto_uso || []).join(', ') || '-'}`,
+          `• Imprescindible: ${(p.funciones_imprescindibles || []).join(', ') || '-'}`,
+          `• Qué sobra: ${(p.funciones_que_sobran || []).join(', ') || 'Nada'}`,
+          `• Tiempo de carga: ${p.tiempo_carga_diario}`,
+          `• Qué resulta confuso hoy: ${p.notas_confuso_actual}`,
           '',
           'Ficha interactiva completa:',
           mirror
@@ -1425,34 +1132,28 @@
         if (state.contact) document.getElementById('inpContact').value = state.contact;
         if (state.notes) document.getElementById('inpNotes').value = state.notes;
 
-        const syncMulti = (key) => {
+        ['painPoints', 'contextUse', 'mustHave', 'removeStuff'].forEach((key) => {
           const cloud = document.querySelector(`[data-multi="${key}"]`);
           if (!cloud || !Array.isArray(state[key])) return;
           cloud.querySelectorAll('.tactile-chip').forEach((c) => {
             c.classList.toggle('is-selected', state[key].includes(c.dataset.val));
           });
-        };
-        syncMulti('divisions');
-        syncMulti('posAdaptations');
-        syncMulti('fieldTests');
+        });
 
-        const syncSeg = (key) => {
-          const seg = document.querySelector(`[data-seg="${key}"]`);
-          if (!seg) return;
-          seg.querySelectorAll('.seg-btn').forEach((b) => {
-            b.classList.toggle('is-active', b.dataset.val === state[key]);
+        ['topGoal', 'usersMode'].forEach((key) => {
+          const group = document.querySelector(`[data-choice="${key}"]`);
+          if (!group) return;
+          group.querySelectorAll('.clean-choice').forEach((b) => {
+            b.classList.toggle('is-selected', b.dataset.val === state[key]);
           });
-        };
-        syncSeg('weeklyFreq');
-        syncSeg('wellnessRule');
-
-        document.querySelectorAll('#segPosMode .seg-btn').forEach((b) => {
-          b.classList.toggle('is-active', parseInt(b.dataset.mode, 10) === state.posMode);
         });
 
-        document.querySelectorAll('#trackingChoices .clean-choice').forEach((c) => {
-          c.classList.toggle('is-selected', c.dataset.val === state.trackingMode);
-        });
+        const seg = document.querySelector('[data-seg="timeBudget"]');
+        if (seg) {
+          seg.querySelectorAll('.seg-btn').forEach((b) => {
+            b.classList.toggle('is-active', b.dataset.val === state.timeBudget);
+          });
+        }
       }
 
       function downloadJson() {
@@ -1461,7 +1162,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `definicion-plan-rugby-${p.fecha}.json`;
+        a.download = `relevamiento-uso-rugby-${p.fecha}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1487,27 +1188,23 @@
       document.getElementById('btnDownloadJson').addEventListener('click', downloadJson);
       document.getElementById('btnExportJsonTop').addEventListener('click', downloadJson);
 
-      /* Inicialización: revisar si viene con #r=... o borrador local */
       (function boot() {
         const hash = window.location.hash || '';
         if (hash.startsWith('#r=')) {
           try {
             const p = JSON.parse(decodeURIComponent(escape(atob(hash.slice(3)))));
             state.contact = p.contacto || '';
-            state.notes = p.notas || '';
-            if (p.divisiones) state.divisions = p.divisiones;
-            if (p.adaptaciones_puesto) state.posAdaptations = p.adaptaciones_puesto;
-            if (p.tests_evaluacion) state.fieldTests = p.tests_evaluacion;
-            if (p.seguimiento_pf) state.trackingMode = p.seguimiento_pf;
-            if (p.regla_wellness) state.wellnessRule = p.regla_wellness;
-            if (p.esquema_puestos) state.posLabel = p.esquema_puestos;
+            state.notes = p.notas_confuso_actual || '';
+            if (p.dolores_actuales) state.painPoints = p.dolores_actuales;
+            if (p.objetivo_principal) state.topGoal = p.objetivo_principal;
+            if (p.quien_la_usa) state.usersMode = p.quien_la_usa;
+            if (p.contexto_uso) state.contextUse = p.contexto_uso;
+            if (p.funciones_imprescindibles) state.mustHave = p.funciones_imprescindibles;
+            if (p.funciones_que_sobran) state.removeStuff = p.funciones_que_sobran;
+            if (p.tiempo_carga_diario) state.timeBudget = p.tiempo_carga_diario;
             applyRestoredState(state);
             document.getElementById('reviewBar').classList.add('is-visible');
-            renderFatigueCapsules();
-            initSculptedSliders();
-            renderPitch();
-            updateUarStatus();
-            goToStep(4);
+            goToStep(TOTAL_STEPS - 1);
             return;
           } catch (_) {}
         }
@@ -1517,10 +1214,6 @@
           if (saved) applyRestoredState(JSON.parse(saved));
         } catch (_) {}
 
-        renderFatigueCapsules();
-        initSculptedSliders();
-        renderPitch();
-        updateUarStatus();
         goToStep(0);
       })();
     })();
